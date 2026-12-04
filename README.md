@@ -3,7 +3,7 @@
 The website for [Ody](https://github.com/odybrowser/ody), served at
 [odybrowser.com](https://odybrowser.com).
 
-It is a Next.js app exported as static files and hosted on GitHub Pages.
+It is a Next.js app exported as static files and hosted on Cloudflare Workers.
 
 ```sh
 pnpm install
@@ -24,6 +24,12 @@ pnpm check      # Biome and TypeScript
   [`docs/features/README.md`](https://github.com/odybrowser/ody/blob/main/docs/features/README.md)
   in the `ody` repository. To build offline, point `ODY_INVENTORY` at a local copy of that file.
 - **The site rebuilds** on every push to `main` and once a day, so inventory changes show up without a commit here.
+
+## Deploys
+
+- A push to `main` builds the site and runs `wrangler deploy`.
+- A pull request from a branch of this repository gets a preview, linked in a comment and removed when it closes.
+- Both need the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
 
 ## Feature visuals
 
