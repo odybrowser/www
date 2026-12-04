@@ -1,0 +1,58 @@
+name: Pull request
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  PREVIEW: pr-${{ github.event.pull_request.number }}
+  # Secrets don't reach pull requests from forks, so those are checked but get no preview.
+  OWN_BRANCH: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+jobs:
+  check:
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
+      - name: Preview
+        if: env.OWN_BRANCH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Wrangler prints upload progress before the JSON, and the JSON names the account's email, so only the link is shown.
+          node_modules/.bin/wrangler preview --name "$PREVIEW" --json | sed -n '/^{/,$p' > preview.json
+          url=$(jq -er '.preview.urls[0] // empty' preview.json) || { echo "No preview link; is the workers.dev subdomain set?"; exit 1; }
+          echo "$url"
+          gh pr comment ${{ github.event.pull_request.number }} --edit-last --create-if-none --body "Preview: $url"
+
+  cleanup:
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node_modules/.bin/wrangler preview delete --name "$PREVIEW" --skip-confirmation
