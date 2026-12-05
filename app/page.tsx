@@ -21,9 +21,9 @@ export default function Home() {
           Little windows as an open-source Mac browser.
         </p>
         <div className="cta">
-          <a className="btn" href={DOWNLOAD}>
+          <Link className="btn" href={DOWNLOAD}>
             Download for Mac
-          </a>
+          </Link>
           <a className="btn light" href={REPO}>
             View on GitHub
           </a>
@@ -143,9 +143,9 @@ export default function Home() {
       <div className="final">
         <h2>Bring your sidebar.</h2>
         <p>Free and open source, for Apple silicon Macs.</p>
-        <a className="btn" href={DOWNLOAD}>
+        <Link className="btn" href={DOWNLOAD}>
           Download for Mac
-        </a>
+        </Link>
       </div>
       <Footer />
     </main>

@@ -6,6 +6,7 @@ import "@/styles/base.css";
 import "@/styles/window.css";
 import "@/styles/home.css";
 import "@/styles/features.css";
+import "@/styles/download.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],

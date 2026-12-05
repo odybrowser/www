@@ -33,6 +33,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Preview
         if: env.OWN_BRANCH == 'true'
         env:
