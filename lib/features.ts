@@ -129,16 +129,26 @@ export const CHAPTERS: Chapter[] = [
   },
 ];
 
-/** The eight shown small on the home page; each links to its card. */
-export const BASICS: [id: string, title: string, text: string][] = [
-  ["spaces", "Spaces", "Swipe between work and home."],
-  ["hidden-sidebar", "Hide the sidebar", "The page gets the whole window."],
-  ["pinned", "Pinned tabs", "They stay, and reset when you want."],
-  ["folders", "Folders", "Nested, with icons and search."],
-  ["peek", "Peek", "Links open on top of the page."],
-  ["little-ody", "Little Ody", "Links from other apps, in a small window."],
-  ["split-view", "Split View", "Pages side by side, saved like a tab."],
-  ["picture-in-picture", "Picture-in-picture", "The video follows you out of the tab."],
+/** The three the home page plays; `id` is the feature's card on the features page. */
+export const PREVIEWS: { id: string; name: string; title: [string, string]; text: string }[] = [
+  {
+    id: "spaces",
+    name: "Spaces",
+    title: ["One swipe to", "the weekend."],
+    text: "Move from project tabs to trip plans. Each Space keeps its own tabs and colour.",
+  },
+  {
+    id: "peek",
+    name: "Peek",
+    title: ["Follow a link.", "Keep your place."],
+    text: "Shift-click a link to open it over the page you’re reading. Dismiss it and carry on.",
+  },
+  {
+    id: "picture-in-picture",
+    name: "Picture-in-picture",
+    title: ["Change tabs.", "Keep watching."],
+    text: "Switch away from a playing video. It follows you in a small floating window.",
+  },
 ];
 
 export const CHIP: Record<Status, string> = { ok: "✓ Works", part: "◐ In part", none: "— Not yet" };

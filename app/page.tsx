@@ -1,77 +1,27 @@
 import Link from "next/link";
-import { Banner } from "@/components/Banner";
 import { Footer, Nav } from "@/components/chrome";
-import { Days } from "@/components/Days";
-import { Media } from "@/components/Media";
-import { BASICS } from "@/lib/features";
-import { DOWNLOAD, daysLeft, REPO } from "@/lib/site";
+import { Hero } from "@/components/Hero";
+import { hasClip } from "@/components/Media";
+import { Previews } from "@/components/Preview";
+import { PREVIEWS } from "@/lib/features";
+import { latestRelease } from "@/lib/release";
+import { DOWNLOAD, REPO } from "@/lib/site";
 
-export default function Home() {
-  const days = daysLeft();
+export default async function Home() {
+  const release = await latestRelease();
   return (
-    <main className="wrap">
-      <Nav current="home" />
-      <header className="copy">
-        <span className="label">Open source · for Mac · on Chromium</span>
-        <h1>
-          Arc, <i>rebuilt.</i>
-        </h1>
-        <p>
-          Arc’s desktop app {days ? "shuts" : "shut"} down on December 22. Ody rebuilds its sidebar, Spaces, Peek and
-          Little windows as an open-source Mac browser.
-        </p>
-        <div className="cta">
-          <Link className="btn" href={DOWNLOAD}>
-            Download for Mac
-          </Link>
-          <a className="btn light" href={REPO}>
-            View on GitHub
-          </a>
-        </div>
+    <main className="home">
+      <header className="hero">
+        <Nav />
+        <Hero download={release?.url ?? DOWNLOAD} />
       </header>
 
-      <Banner />
-
-      <div className="count">
-        {days > 0 && (
-          <b>
-            <Days built={days} />
-            <small>days</small>
-          </b>
-        )}
-        <p>
-          {days > 0
-            ? "until Arc’s desktop app is scheduled to shut down. "
-            : "Arc’s desktop app shut down on December 22, 2026. "}
-          Ody isn’t made by The Browser Company. It’s an independent project that keeps the way Arc worked.
-        </p>
-      </div>
-
-      <section className="sec">
-        <div className="basics-head">
-          <div>
-            <span className="label">The basics</span>
-            <h2 className="h2">
-              Everything where
-              <br />
-              you left it.
-            </h2>
-          </div>
-          <Link className="link" href="/features/">
-            See every feature →
-          </Link>
-        </div>
-        <div className="mini">
-          {BASICS.map(([id, title, text]) => (
-            <Link key={id} href={`/features/#${id}`}>
-              <div className="v">
-                <Media id={id} />
-              </div>
-              <b>{title}</b>
-              <span>{text}</span>
-            </Link>
-          ))}
-        </div>
+      <section className="inside">
+        <h2>Inside Ody</h2>
+        <Previews clips={PREVIEWS.map((preview) => preview.id).filter(hasClip)} />
+        <Link className="more" href="/features/">
+          Explore all features →
+        </Link>
       </section>
 
       <section className="sec">
@@ -140,13 +90,6 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="final">
-        <h2>Bring your sidebar.</h2>
-        <p>Free and open source, for Apple silicon Macs.</p>
-        <Link className="btn" href={DOWNLOAD}>
-          Download for Mac
-        </Link>
-      </div>
       <Footer />
     </main>
   );
