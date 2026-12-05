@@ -1,28 +1,19 @@
 import Link from "next/link";
 import { DOCS, DOWNLOAD, RELEASES, REPO } from "@/lib/site";
 
-export function Nav({ current }: { current: "home" | "features" | "download" }) {
+export function Nav({ current }: { current?: "features" }) {
   return (
     <nav className="nav">
       <Link href="/" className="logo">
         <i />
-        ody
-      </Link>
-      <Link href="/" className={current === "home" ? "item on" : "item"}>
-        Home
+        Ody
       </Link>
       <Link href="/features/" className={current === "features" ? "item on" : "item"}>
         Features
       </Link>
-      <a className="item ext" href={DOCS}>
-        Docs
+      <a className="item" href={DOCS}>
+        Docs ↗
       </a>
-      <a className="item ext" href={REPO}>
-        GitHub
-      </a>
-      <Link className="btn" href={DOWNLOAD}>
-        Download
-      </Link>
     </nav>
   );
 }
@@ -31,7 +22,7 @@ export function Footer() {
   return (
     <footer className="sitefoot">
       <div>
-        <span className="logo">ody</span>
+        <span className="logo">Ody</span>
         Not affiliated with
         <br />
         The Browser Company

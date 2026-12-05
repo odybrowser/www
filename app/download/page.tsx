@@ -9,7 +9,7 @@ export default async function Download() {
   const release = await latestRelease();
   return (
     <main className="wrap">
-      <Nav current="download" />
+      <Nav />
       <header className="copy">
         <span className="label">For Apple silicon Macs · macOS 14 or newer</span>
         <h1>

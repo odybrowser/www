@@ -1,3 +1,28 @@
+.copy {
+  text-align: center;
+  padding: 34px var(--gutter) 40px;
+}
+.copy h1 {
+  font: 400 clamp(56px, 8.3vw, 100px) / 0.95 var(--serif);
+  letter-spacing: -0.045em;
+  margin: 16px 0 0;
+}
+.copy h1 i {
+  font-style: italic;
+}
+.copy p {
+  font: clamp(17px, 1.7vw, 20px) / 1.5 var(--sans);
+  color: var(--ink-2);
+  margin: 20px auto 26px;
+  max-width: 620px;
+}
+.cta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .copy h1 + .cta {
   margin-top: 40px;
 }
@@ -34,7 +59,7 @@
 .first-open li::before {
   content: counter(step);
   display: block;
-  font: italic 300 40px / 1 var(--serif);
+  font: italic 400 40px / 1 var(--serif);
   color: var(--ink-2);
   margin-bottom: 14px;
 }
