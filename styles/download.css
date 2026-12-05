@@ -1,0 +1,55 @@
+.copy h1 + .cta {
+  margin-top: 40px;
+}
+.copy .meta {
+  font: 14px / 1.5 var(--sans);
+  margin: 18px auto 0;
+}
+.copy .meta .link {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.first-open {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: clamp(32px, 5vw, 56px);
+}
+.first-open ol {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 0;
+  margin: 34px 0 0;
+}
+.first-open li {
+  counter-increment: step;
+  padding: 22px 20px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.first-open li::before {
+  content: counter(step);
+  display: block;
+  font: italic 300 40px / 1 var(--serif);
+  color: var(--ink-2);
+  margin-bottom: 14px;
+}
+.first-open b {
+  display: block;
+  font: 400 21px / 1.2 var(--serif);
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+.first-open li span {
+  font: 15px / 1.5 var(--sans);
+  color: var(--ink-2);
+}
+@media (max-width: 760px) {
+  .first-open ol {
+    grid-template-columns: 1fr;
+  }
+}

@@ -16,6 +16,7 @@ pnpm check      # Biome and TypeScript
 
 - `/` is the home page: the animated banner, eight basics, and the open-source and FAQ sections.
 - `/features/` has a card for each headline feature, then every row of the feature inventory.
+- `/download/` links the disk image of the latest `ody` release and explains the first launch.
 
 ## Where the content comes from
 
@@ -23,6 +24,8 @@ pnpm check      # Biome and TypeScript
 - **The full list and its counts** are read at build time from
   [`docs/features/README.md`](https://github.com/odybrowser/ody/blob/main/docs/features/README.md)
   in the `ody` repository. To build offline, point `ODY_INVENTORY` at a local copy of that file.
+- **The download** is the `.dmg` of the latest release of the `ody` repository, read at build time.
+  Before the first release the page links to the releases list.
 - **The site rebuilds** on every push to `main` and once a day, so inventory changes show up without a commit here.
 
 ## Deploys

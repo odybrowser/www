@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { DOCS, DOWNLOAD, REPO } from "@/lib/site";
+import { DOCS, DOWNLOAD, RELEASES, REPO } from "@/lib/site";
 
-export function Nav({ current }: { current: "home" | "features" }) {
+export function Nav({ current }: { current: "home" | "features" | "download" }) {
   return (
     <nav className="nav">
       <Link href="/" className="logo">
@@ -20,9 +20,9 @@ export function Nav({ current }: { current: "home" | "features" }) {
       <a className="item ext" href={REPO}>
         GitHub
       </a>
-      <a className="btn" href={DOWNLOAD}>
+      <Link className="btn" href={DOWNLOAD}>
         Download
-      </a>
+      </Link>
     </nav>
   );
 }
@@ -38,9 +38,9 @@ export function Footer() {
       </div>
       <div>
         <b>Product</b>
-        <a href={DOWNLOAD}>Download</a>
+        <Link href={DOWNLOAD}>Download</Link>
         <Link href="/features/">Features</Link>
-        <a href={`${REPO}/releases`}>Release notes</a>
+        <a href={RELEASES}>Release notes</a>
       </div>
       <div>
         <b>Source</b>
