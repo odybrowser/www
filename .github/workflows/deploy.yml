@@ -33,3 +33,15 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Smoke test
+        run: |
+          # Retries cover the certificate for a newly attached domain, which can take a few minutes.
+          get() { curl -sS --retry 10 --retry-delay 30 --retry-all-errors -o /dev/null -w '%{http_code}' "$1"; }
+          expect() { code=$(get "$2"); echo "$code $2"; [ "$code" = "$1" ]; }
+          site=https://www.odybrowser.workers.dev
+          for page in $(cd out && find . -name index.html ! -path './_*' ! -path './404/*' | sed 's|^\.||; s|index\.html$||'); do
+            expect 200 "$site$page"
+          done
+          expect 404 "$site/no-such-page/"
+          curl -fsS --retry 10 --retry-delay 30 --retry-all-errors https://odybrowser.com/ | grep -q "Coming soon"
+          echo "200 https://odybrowser.com/ (holding page)"

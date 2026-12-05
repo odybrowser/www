@@ -33,6 +33,18 @@ pnpm check      # Biome and TypeScript
 - A push to `main` builds the site and runs `wrangler deploy`.
 - A pull request from a branch of this repository gets a preview, linked in a comment and removed when it closes.
 - Both need the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
+- After a deploy, a smoke test requests every page on workers.dev, a missing page for the 404, and the domain.
+
+## Domains
+
+- `odybrowser.com` is a Workers Custom Domain of the `www` Worker, set in `wrangler.jsonc`.
+  Cloudflare makes its DNS record and certificate.
+- `www.odybrowser.com` is a proxied `AAAA 100::` record with a Single Redirect rule to `https://odybrowser.com`,
+  both set in the Cloudflare dashboard, not here.
+- Until launch, `odybrowser.com` shows a holding page from `worker/index.ts`.
+  The site itself is at https://www.odybrowser.workers.dev.
+- To launch: delete `worker/index.ts`, remove `main`, `assets.binding` and `assets.run_worker_first` from
+  `wrangler.jsonc`, and change the smoke test to check pages on `odybrowser.com`.
 
 ## Feature visuals
 
