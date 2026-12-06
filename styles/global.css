@@ -1,0 +1,17 @@
+/* Element defaults go in the first layer, so every StyleX rule overrides them. */
+@layer reset {
+  * {
+    box-sizing: border-box;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :focus-visible {
+    outline: 2px solid #16161d;
+    outline-offset: 3px;
+  }
+}
+
+/* The StyleX compiler writes every component's rules here. */
+@stylex;
