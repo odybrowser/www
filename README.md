@@ -14,7 +14,7 @@ pnpm check      # Biome and TypeScript
 
 ## Pages
 
-- `/` is the home page: the animated banner, eight basics, and the open-source and FAQ sections.
+- `/` is the home page: the hero, three feature previews, and the open-source and FAQ sections.
 - `/features/` has a card for each headline feature, then every row of the feature inventory.
 - `/download/` links the disk image of the latest `ody` release and explains the first launch.
 
@@ -27,6 +27,13 @@ pnpm check      # Biome and TypeScript
 - **The download** is the `.dmg` of the latest release of the `ody` repository, read at build time.
   Before the first release the page links to the releases list.
 - **The site rebuilds** on every push to `main` and once a day, so inventory changes show up without a commit here.
+
+## Styles
+
+- Styles are written with [StyleX](https://stylexjs.com) in the file of the component that uses them,
+  and compiled to static CSS at build time.
+- `styles/tokens.stylex.ts` has the colours, fonts and spacing. `styles/ui.ts` has the styles more than one page uses.
+- `styles/global.css` has the few element defaults, and the `@stylex` line that the compiled rules replace.
 
 ## Deploys
 
