@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Checklist, Lecture, Weekender } from "@/components/pages";
 
 type Tile = [letter: string, color: string];
@@ -115,8 +115,3 @@ export const SPACES: Space[] = [
     page: <Lecture />,
   },
 ];
-
-export const wash = (si: number) => {
-  const [a, b, c] = SPACES[si].wash;
-  return { "--w1": a, "--w2": b, "--w3": c } as CSSProperties;
-};

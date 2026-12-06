@@ -1,6 +1,34 @@
 "use client";
 
+import * as stylex from "@stylexjs/stylex";
 import { type ReactNode, useLayoutEffect, useRef } from "react";
+import { font } from "@/styles/tokens.stylex";
+
+// Drawings of the app are set in the Mac's own fonts, not the site's.
+const mac = stylex.createTheme(font, {
+  sans: "-apple-system, BlinkMacSystemFont, system-ui, sans-serif",
+  serif: "Georgia, serif",
+});
+
+const styles = stylex.create({
+  fit: (aspectRatio: string) => ({
+    position: "relative",
+    overflow: "hidden",
+    aspectRatio,
+  }),
+  spill: {
+    overflow: "visible",
+  },
+  drawing: (width: number, height: number) => ({
+    position: "absolute",
+    left: 0,
+    top: 0,
+    width,
+    height,
+    transformOrigin: "0 0",
+    transform: "scale(var(--z, 1))",
+  }),
+});
 
 /**
  * Scales a drawing made at `w` × `h` to the width of its column. The layout's
@@ -21,12 +49,11 @@ export function Fit({ w, h, open, children }: { w: number; h: number; open?: boo
   return (
     <div
       ref={ref}
-      className={open ? "fit spill" : "fit"}
-      style={{ aspectRatio: `${w} / ${h}` }}
+      {...stylex.props(styles.fit(`${w} / ${h}`), open && styles.spill)}
       data-w={w}
       suppressHydrationWarning
     >
-      <div className="fit-in" style={{ width: w, height: h }} aria-hidden="true">
+      <div {...stylex.props(mac, styles.drawing(w, h))} aria-hidden="true">
         {children}
       </div>
     </div>
