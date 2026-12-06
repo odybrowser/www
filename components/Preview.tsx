@@ -139,6 +139,7 @@ const styles = stylex.create({
 /** How long a preview shows its starting state, then its finished one, before going round again. */
 const BEFORE_MS = 1200;
 const AFTER_MS = 2600;
+const CALM = "(prefers-reduced-motion: reduce)";
 
 /** A full-size window, 820 × 560, drawn smaller. */
 const shot = (left: number, top: number, scale: number, children: ReactNode) => (
@@ -220,6 +221,11 @@ export function Previews({ clips }: { clips: string[] }) {
 
   useEffect(() => {
     if (playing === null) return;
+    // With reduced motion the drawing holds its starting state until the visitor presses Stop.
+    if (matchMedia(CALM).matches) {
+      setDone(false);
+      return () => setDone(true);
+    }
     let timer: ReturnType<typeof setTimeout>;
     const step = (next: boolean) => {
       setDone(next);
@@ -230,6 +236,17 @@ export function Previews({ clips }: { clips: string[] }) {
       clearTimeout(timer);
       setDone(true);
     };
+  }, [playing]);
+
+  useEffect(() => {
+    if (playing === null) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setPlaying(null);
+      setPinned(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [playing]);
 
   const stop = () => {
@@ -244,16 +261,11 @@ export function Previews({ clips }: { clips: string[] }) {
       setPinned(!on);
     };
     return (
-      <article
-        {...stylex.props(styles.story)}
-        key={id}
-        onPointerLeave={() => on && !pinned && stop()}
-        onKeyDown={(event) => event.key === "Escape" && on && stop()}
-      >
+      <article {...stylex.props(styles.story)} key={id} onPointerLeave={() => on && !pinned && stop()}>
         <div
           {...stylex.props(styles.stage, id === "peek" && styles.stageCool, i % 2 === 1 && styles.second)}
           onPointerEnter={(event) => {
-            if (on || event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            if (on || event.pointerType !== "mouse" || matchMedia(CALM).matches) return;
             setPlaying(i);
             setPinned(false);
           }}
