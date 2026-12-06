@@ -28,11 +28,17 @@ pnpm check      # Biome and TypeScript
   Before the first release the page links to the releases list.
 - **The site rebuilds** on every push to `main` and once a day, so inventory changes show up without a commit here.
 
-## Styles
+## Components and styles
 
-- Styles are written with [StyleX](https://stylexjs.com) in the file of the component that uses them,
-  and compiled to static CSS at build time.
-- `styles/tokens.stylex.ts` has the colours, fonts and spacing. `styles/ui.ts` has the styles more than one page uses.
+- Each component is a folder with an `index.tsx` and a `styles.ts`, plus a hook when it has logic of its own.
+  A component's folder holds the components only it renders, so `Home/InsideOdy/Previews/PreviewRow/` is
+  part of the home page and nothing else.
+- Components that more than one parent renders sit in their nearest shared folder: `Features/Chip/` serves
+  both card and inventory, and the drawn window, `Nav`, `Footer` and `Fit` sit at the top of `components/`.
+- The pages in `app/` fetch data and render one component each.
+- Styles are written with [StyleX](https://stylexjs.com) and compiled to static CSS at build time.
+- `styles/tokens.stylex.ts` has the colours, fonts, spacing and the media queries more than one file uses.
+  `styles/ui.ts` has the styles more than one page uses.
 - `styles/global.css` has the few element defaults, and the `@stylex` line that the compiled rules replace.
 
 ## Deploys

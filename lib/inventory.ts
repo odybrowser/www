@@ -11,25 +11,30 @@ const plain = (cell: string) =>
     .replace(/[†`*]/g, "")
     .trim();
 
+const rowsOf = (section: string, line: string): Row[] => {
+  const cells = line.match(/^\|(.+)\|\s*$/)?.[1].split("|");
+  if (cells?.length !== 3) return [];
+  const [feature, , ody] = cells.map(plain);
+  if (feature === "Feature" || feature.startsWith("---")) return [];
+  const status: Status = ody === "✅" ? "ok" : ody === "☐" ? "none" : "part";
+  return [{ section, feature, status, note: status === "part" ? ody : "" }];
+};
+
 /** Reads the checklist tables of the feature inventory in the ody repo. */
 export function parse(markdown: string): Row[] {
-  const rows: Row[] = [];
-  let section = "";
-  for (const line of markdown.split("\n")) {
-    if (line.startsWith("## ")) {
-      section = line.slice(3).trim();
-      // The retired table and the coverage notes after it are not part of the checklist.
-      if (section.startsWith("Retired")) break;
-      continue;
-    }
-    const cells = line.match(/^\|(.+)\|\s*$/)?.[1].split("|");
-    if (cells?.length !== 3) continue;
-    const [feature, , ody] = cells.map(plain);
-    if (feature === "Feature" || feature.startsWith("---")) continue;
-    const status: Status = ody === "✅" ? "ok" : ody === "☐" ? "none" : "part";
-    rows.push({ section, feature, status, note: status === "part" ? ody : "" });
-  }
-  return rows;
+  const [preamble, ...chapters] = markdown.split(/^## /m);
+  const sections = [
+    { name: "", lines: preamble.split("\n") },
+    ...chapters.map((chapter) => {
+      const [heading, ...lines] = chapter.split("\n");
+      return { name: heading.trim(), lines };
+    }),
+  ];
+  // The retired table and the coverage notes after it are not part of the checklist.
+  const retired = sections.findIndex((section) => section.name.startsWith("Retired"));
+  return sections
+    .slice(0, retired === -1 ? undefined : retired)
+    .flatMap(({ name, lines }) => lines.flatMap((line) => rowsOf(name, line)));
 }
 
 /** `ODY_INVENTORY` names a local copy of the file, for building offline. */
@@ -48,3 +53,10 @@ export const tally = (rows: Row[]) => ({
   part: rows.filter((r) => r.status === "part").length,
   none: rows.filter((r) => r.status === "none").length,
 });
+
+/** The rows grouped by the inventory section they come from, in order. */
+export const groupSections = (rows: Row[]) =>
+  [...new Set(rows.map((row) => row.section))].map((name) => ({
+    name,
+    rows: rows.filter((row) => row.section === name),
+  }));
