@@ -57,3 +57,14 @@ export const ui = stylex.create({
     whiteSpace: "nowrap",
   },
 });
+
+/** Places something on a drawing's canvas. */
+export const place = stylex.create({
+  at: (left: number, top: number, width: number, height: number) => ({
+    position: "absolute",
+    left,
+    top,
+    width,
+    height,
+  }),
+});

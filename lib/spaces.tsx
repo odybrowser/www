@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Checklist, Lecture, Weekender } from "@/components/pages";
+import { Checklist, Lecture, Weekender } from "@/components/Sites";
 
 type Tile = [letter: string, color: string];
 type Pin = [title: string, color: string, letter: string];
