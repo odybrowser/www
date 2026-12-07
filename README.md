@@ -14,7 +14,7 @@ pnpm check      # Biome and TypeScript
 
 ## Pages
 
-- `/` is the home page: the hero, three feature previews, and the open-source and FAQ sections.
+- `/` is the home page: the hero, three feature previews, and the FAQ.
 - `/features/` has a card for each headline feature, then every row of the feature inventory.
 - `/download/` links the disk image of the latest `ody` release and explains the first launch.
 
