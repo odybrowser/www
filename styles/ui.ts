@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { color, font, space } from "@/styles/tokens.stylex";
+import { color, font } from "@/styles/tokens.stylex";
 
 /** Styles more than one page uses. */
 export const ui = stylex.create({
@@ -12,9 +12,6 @@ export const ui = stylex.create({
   column: {
     maxWidth: 1440,
     marginInline: "auto",
-  },
-  sec: {
-    padding: `clamp(56px, 8vw, 96px) ${space.gutter} 0`,
   },
   btn: {
     display: "inline-flex",
@@ -48,13 +45,6 @@ export const ui = stylex.create({
     color: color.ink2,
     maxWidth: 620,
     margin: 0,
-  },
-  link: {
-    font: `600 15px ${font.sans}`,
-    borderBottomWidth: 1.5,
-    borderBottomStyle: "solid",
-    borderBottomColor: color.ink,
-    whiteSpace: "nowrap",
   },
 });
 

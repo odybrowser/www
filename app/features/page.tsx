@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Features } from "@/components/Features";
 import { inventory } from "@/lib/inventory";
+import { downloadUrl } from "@/lib/release";
 
 export const metadata: Metadata = {
   title: "Features",
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-  return <Features rows={await inventory()} />;
+  return <Features rows={await inventory()} download={await downloadUrl()} />;
 }

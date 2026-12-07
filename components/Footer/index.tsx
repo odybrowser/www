@@ -1,9 +1,9 @@
 import * as stylex from "@stylexjs/stylex";
 import Link from "next/link";
-import { DOCS, DOWNLOAD, RELEASES, REPO } from "@/lib/site";
+import { DOCS, RELEASES, REPO } from "@/lib/site";
 import { styles } from "./styles";
 
-export function Footer({ style }: { style?: stylex.StyleXStyles }) {
+export function Footer({ download, style }: { download: string; style?: stylex.StyleXStyles }) {
   const heading = stylex.props(styles.heading);
   const link = stylex.props(styles.link);
   return (
@@ -16,9 +16,9 @@ export function Footer({ style }: { style?: stylex.StyleXStyles }) {
       </div>
       <div>
         <b {...heading}>Product</b>
-        <Link href={DOWNLOAD} {...link}>
+        <a href={download} {...link}>
           Download
-        </Link>
+        </a>
         <Link href="/features/" {...link}>
           Features
         </Link>
