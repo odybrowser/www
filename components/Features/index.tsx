@@ -9,7 +9,7 @@ import { ChapterNav } from "./ChapterNav";
 import { FeaturesHeader } from "./FeaturesHeader";
 import { Inventory } from "./Inventory";
 
-export function Features({ rows }: { rows: Row[] }) {
+export function Features({ rows, download }: { rows: Row[]; download: string }) {
   return (
     <main {...stylex.props(ui.wrap)}>
       <Nav current="features" />
@@ -19,7 +19,7 @@ export function Features({ rows }: { rows: Row[] }) {
         <Chapter key={chapter.id} chapter={chapter} />
       ))}
       <Inventory rows={rows} />
-      <Footer />
+      <Footer download={download} />
     </main>
   );
 }

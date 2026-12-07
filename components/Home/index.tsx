@@ -11,7 +11,7 @@ export function Home({ download, clips }: { download: string; clips: string[] })
     <main {...stylex.props(ink, gutter, styles.home)}>
       <Hero download={download} />
       <InsideOdy clips={clips} />
-      <Footer style={ui.column} />
+      <Footer download={download} style={ui.column} />
     </main>
   );
 }
