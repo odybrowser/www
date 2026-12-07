@@ -43,9 +43,6 @@ export function Footer({ style }: { style?: stylex.StyleXStyles }) {
         <a href={`${REPO}/issues`} {...link}>
           Issues
         </a>
-        <Link href="/#faq" {...link}>
-          FAQ
-        </Link>
       </div>
     </footer>
   );
