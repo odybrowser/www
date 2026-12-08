@@ -1,5 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import { Fit } from "@/components/Fit";
+import type { ClipAsset } from "@/lib/clips";
 import { Clip } from "./Clip";
 import { Scene } from "./Scene";
 import { styles } from "./styles";
@@ -8,7 +9,7 @@ type PreviewStageProps = {
   id: string;
   name: string;
   flip: boolean;
-  clip: boolean;
+  clip: ClipAsset | null;
   on: boolean;
   done: boolean;
   onHover: () => void;
@@ -24,7 +25,7 @@ export function PreviewStage({ id, name, flip, clip, on, done, onHover, onToggle
     >
       <div aria-hidden="true">
         {clip ? (
-          <Clip id={id} playing={on} />
+          <Clip clip={clip} playing={on} />
         ) : (
           <Fit w={800} h={420}>
             <Scene id={id} done={done} playing={on} />

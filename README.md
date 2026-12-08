@@ -62,8 +62,12 @@ pnpm check      # Biome and TypeScript
 
 Each card shows the first of these that exists:
 
-1. A recording at `public/clips/<card id>.mp4`.
+1. A recording at `public/clips/<card id>.mp4`. A matching VP9 `.webm` takes priority when supported, and a `.webp` supplies the poster.
 2. A drawing from `components/scenes.tsx`.
 3. A "Recording coming" placeholder.
 
 Recordings must be made in Ody. Arc's own footage is not used here.
+
+The Spaces and Picture-in-Picture recordings include a silent excerpt and production artwork from
+[Big Buck Bunny](https://www.bigbuckbunny.org/), © 2008 Blender Foundation, licensed under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
