@@ -1,4 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
+import type { ClipAsset } from "@/lib/clips";
 import type { PREVIEWS } from "@/lib/features";
 import { PlayButton } from "./PlayButton";
 import { PreviewStage } from "./PreviewStage";
@@ -8,7 +9,7 @@ type PreviewRowProps = {
   preview: (typeof PREVIEWS)[number];
   /** Puts the drawing on the right. */
   flip: boolean;
-  clip: boolean;
+  clip: ClipAsset | null;
   on: boolean;
   done: boolean;
   onHover: () => void;

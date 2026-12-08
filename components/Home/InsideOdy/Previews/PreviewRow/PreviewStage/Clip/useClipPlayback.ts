@@ -7,10 +7,12 @@ export function useClipPlayback(playing: boolean) {
     const video = ref.current;
     if (!video) return;
     if (playing) {
-      void video.play();
+      void video.play().catch((error: DOMException) => {
+        if (error.name !== "AbortError") throw error;
+      });
     } else {
       video.pause();
-      video.currentTime = 0;
+      if (video.currentTime > 0) video.currentTime = 0;
     }
   }, [playing]);
   return ref;

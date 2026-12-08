@@ -5,12 +5,11 @@ import { Hero } from "./Hero";
 import { InsideOdy } from "./InsideOdy";
 import { gutter, ink, styles } from "./styles";
 
-/** `clips` lists the previews that have a recording. */
-export function Home({ download, clips }: { download: string; clips: string[] }) {
+export function Home({ download }: { download: string }) {
   return (
     <main {...stylex.props(ink, gutter, styles.home)}>
       <Hero download={download} />
-      <InsideOdy clips={clips} />
+      <InsideOdy />
       <Footer download={download} style={ui.column} />
     </main>
   );
