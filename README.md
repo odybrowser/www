@@ -68,6 +68,7 @@ Each card shows the first of these that exists:
 
 Recordings must be made in Ody. Arc's own footage is not used here.
 
-The Spaces and Picture-in-Picture recordings include a silent excerpt and production artwork from
+The Spaces, Picture-in-Picture, Peek and Split View recordings include material from
 [Big Buck Bunny](https://www.bigbuckbunny.org/), © 2008 Blender Foundation, licensed under
-[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Peek uses a film frame and production
+artwork. Split View uses production artwork. Images in both demos are cropped and scaled.
