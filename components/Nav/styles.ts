@@ -16,12 +16,6 @@ export const styles = stylex.create({
     alignItems: "center",
     gap: 9,
   },
-  mark: {
-    width: 23,
-    height: 23,
-    borderRadius: "30%",
-    backgroundImage: "linear-gradient(145deg, #b0a0f0, #e9b8d5 55%, #ffd3a3)",
-  },
   item: {
     padding: "6px 0",
     boxShadow: { default: null, ":hover": `inset 0 -1.5px 0 ${color.ink}` },
