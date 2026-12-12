@@ -1,25 +1,21 @@
 import * as stylex from "@stylexjs/stylex";
-import { font, home, media } from "@/styles/tokens.stylex";
-
-const u = home.u;
+import { media } from "@/styles/tokens.stylex";
 
 export const styles = stylex.create({
   scene: {
-    marginTop: { default: `calc(3.7 * ${u})`, [media.phone]: 36 },
-    marginInline: { default: null, [media.phone]: home.edge },
+    display: "block",
+    marginInline: "auto",
+    marginTop: { default: 18, [media.tablet]: 32, [media.compact]: "clamp(22px, 6.5svh, 56px)" },
+    width: { default: "min(86%, 1170px, 123svh)", [media.tablet]: "92%", [media.compact]: "min(94%, 510px)" },
+    borderRadius: "1.5% / 2.8%",
+    boxShadow: {
+      default: "0 1px 2px #05264328, 0 9px 18px -5px #1122411c, 0 31px 54px -17px #0d406e48",
+      [media.compact]: "0 2px 4px #0b2a4919, 0 22px 52px -13px #0d406e59",
+    },
   },
   window: {
-    boxShadow: "0 22px 66px -32px rgba(64, 36, 73, 0.47), 0 0 0 1px rgba(64, 36, 73, 0.14)",
+    display: "block",
+    width: "100%",
+    height: "auto",
   },
-  tag: (left: number, top: number) => ({
-    position: "absolute",
-    left,
-    top,
-    borderRadius: 30,
-    backgroundColor: "#211e28",
-    color: "#fff",
-    padding: "7px 12px",
-    boxShadow: "0 3px 9px rgba(22, 17, 27, 0.15)",
-    font: `600 13px / 1.15 ${font.sans}`,
-  }),
 });

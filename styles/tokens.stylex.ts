@@ -29,6 +29,8 @@ export const home = stylex.defineVars({
 
 export const media = stylex.defineConsts({
   calm: "@media (prefers-reduced-motion: reduce)",
+  tablet: "@media (max-width: 950px)",
   phone: "@media (max-width: 820px)",
   narrow: "@media (max-width: 800px)",
+  compact: "@media (max-width: 700px)",
 });
