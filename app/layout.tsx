@@ -17,9 +17,8 @@ const sans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--font-san
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "Ody — A space for work. A space for you.", template: "%s — Ody" },
-  description:
-    "Ody is an open-source Mac browser on Chromium with a place for your tabs, your links, and whatever’s playing.",
+  title: { default: "Ody — Sail the web.", template: "%s — Ody" },
+  description: "Ody is an open-source Mac browser built on Chromium with separate Spaces for work and weekends.",
 };
 
 // Scales every drawing before the first paint; Fit keeps them scaled afterwards.
