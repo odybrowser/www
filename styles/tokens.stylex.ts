@@ -13,6 +13,7 @@ export const color = stylex.defineVars({
 
 export const font = stylex.defineVars({
   serif: 'var(--font-serif), ui-serif, "New York", Georgia, serif',
+  display: 'Baskerville, "Baskerville Old Face", "Times New Roman", serif',
   sans: "var(--font-sans), -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
   mono: 'ui-monospace, "SF Mono", Menlo, monospace',
 });
@@ -29,7 +30,9 @@ export const home = stylex.defineVars({
 
 export const media = stylex.defineConsts({
   calm: "@media (prefers-reduced-motion: reduce)",
-  tablet: "@media (max-width: 950px)",
+  portrait: "@media (max-width: 560px), (orientation: portrait)",
+  landscapePhone: "@media (min-width: 561px) and (max-width: 780px) and (orientation: landscape)",
+  stacked: "@media (max-width: 780px), (orientation: portrait)",
   phone: "@media (max-width: 820px)",
   narrow: "@media (max-width: 800px)",
   compact: "@media (max-width: 700px)",
