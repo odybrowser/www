@@ -6,13 +6,9 @@ import { styles } from "./styles";
 
 export function Nav({ current }: { current: "home" | "features" }) {
   const home = current === "home";
-  return (
-    <nav {...stylex.props(styles.nav, home && styles.home)}>
-      <Link href="/" {...stylex.props(styles.logo, home && styles.homeLogo)}>
-        <Image src="/icon.png" alt="" width={32} height={32} {...stylex.props(home && styles.homeIcon)} />
-        Ody
-      </Link>
-      <Link href="/features/" {...stylex.props(styles.item, current === "features" && styles.itemOn)}>
+  const links = (
+    <>
+      <Link href="/features/" {...stylex.props(styles.item, !home && styles.itemOn)}>
         Features
       </Link>
       <a {...stylex.props(styles.item)} href={DOCS}>
@@ -22,6 +18,29 @@ export function Nav({ current }: { current: "home" | "features" }) {
         <a {...stylex.props(styles.item)} href={REPO}>
           GitHub <span aria-hidden="true">↗</span>
         </a>
+      )}
+    </>
+  );
+  return (
+    <nav {...stylex.props(styles.nav, home && styles.home)}>
+      <Link href="/" {...stylex.props(styles.logo, home && styles.homeLogo)}>
+        <Image src="/icon.png" alt="" width={32} height={32} {...stylex.props(home && styles.homeIcon)} />
+        Ody
+      </Link>
+      {home ? (
+        <>
+          <div {...stylex.props(styles.links)}>{links}</div>
+          <button type="button" aria-label="Menu" popoverTarget="home-menu" {...stylex.props(styles.toggle)}>
+            <svg width="28" height="22" viewBox="0 0 32 22" stroke="currentColor" strokeWidth="2.25" aria-hidden="true">
+              <path d="M0 5H32M0 17H32" />
+            </svg>
+          </button>
+          <div id="home-menu" popover="auto" {...stylex.props(styles.menu)}>
+            <div {...stylex.props(styles.menuLinks)}>{links}</div>
+          </div>
+        </>
+      ) : (
+        links
       )}
     </nav>
   );
