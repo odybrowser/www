@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { font, media } from "@/styles/tokens.stylex";
 
-const tall = "@media (orientation: portrait) and (min-height: 711px) and (max-aspect-ratio: 73/100)";
+const tall = "@media (min-height: 711px) and (max-aspect-ratio: 1/2)";
 const short = "@media (orientation: landscape) and (min-width: 561px) and (max-height: 530px)";
 
 export const styles = stylex.create({
@@ -11,8 +11,8 @@ export const styles = stylex.create({
     gridTemplateRows: {
       default: "22.6% auto auto 1fr",
       [short]: "24.5% auto auto 1fr",
-      [media.portrait]: "20.8% auto auto 1fr",
-      [tall]: "22.1% auto auto 1fr",
+      [media.portrait]: "24% auto auto 1fr",
+      [tall]: "26% auto auto 1fr",
     },
     justifyItems: "center",
     alignItems: "start",
@@ -20,14 +20,14 @@ export const styles = stylex.create({
   },
   title: {
     gridRow: 2,
-    margin: { default: "-0.5em 0 0", [media.portrait]: "-0.5em 0 1svh", [tall]: "-0.9em 0 0.25em" },
+    margin: { default: "-0.5em 0 0", [media.portrait]: "-0.5em 0 1svh", [tall]: "-0.9em 0 0.18em" },
     paddingRight: "0.04em",
     fontFamily: font.display,
     fontSize: {
       default: "min(12vw, 18.72svh)",
       [short]: "16.4svh",
       [media.portrait]: "min(19.1vw, 13.8svh)",
-      [tall]: "min(21.45vw, 11.23svh)",
+      [tall]: "20vw",
     },
     fontWeight: 400,
     lineHeight: { default: 0.96, [tall]: 0.84 },
@@ -57,15 +57,12 @@ export const styles = stylex.create({
     lineHeight: { default: 1.26, [short]: 1.15, [media.portrait]: 1.3 },
     textWrap: "balance",
   },
-  product: {
-    fontWeight: 650,
-  },
   action: {
     gridRow: 4,
     position: { default: "absolute", [media.portrait]: "static" },
     top: "4.2%",
     right: "4.9%",
-    marginTop: { default: 0, [media.portrait]: "clamp(16px, 2.95svh, 34px)" },
+    marginTop: { default: 0, [media.portrait]: "clamp(16px, 2.4svh, 30px)" },
     gap: 10,
     padding: "0 1.33em",
     minHeight: "3.03em",

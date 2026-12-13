@@ -7,24 +7,14 @@ export const styles = stylex.create({
     zIndex: -1,
     insetInline: 0,
     bottom: 0,
-    height: { default: "100%", [media.portrait]: "min(81%, 169vw)" },
+    height: { default: "100%", [media.portrait]: "min(70%, 100vw)" },
     maskImage: { default: null, [media.portrait]: "linear-gradient(transparent, #000 27%)" },
-    "::after": {
-      content: '""',
-      position: "absolute",
-      inset: "81% 0 0",
-      backgroundImage: "linear-gradient(transparent, #001d6052)",
-    },
   },
   art: {
     display: "block",
     width: "100%",
     height: "100%",
-    objectFit: "cover",
-    objectPosition: {
-      default: "50% 43%",
-      "@media (min-aspect-ratio: 168/100) and (min-height: 531px)": "50% 50%",
-      [media.portrait]: "40% 50%",
-    },
+    objectFit: { default: "fill", [media.portrait]: "cover", "@media (min-aspect-ratio: 8/5)": "cover" },
+    objectPosition: { default: "center", [media.portrait]: "50% 71%" },
   },
 });
