@@ -5,13 +5,27 @@ export const styles = stylex.create({
   hero: {
     position: "relative",
     isolation: "isolate",
-    overflow: "hidden",
+    overflowX: "clip",
     height: "100svh",
     minHeight: { default: "max(320px, 45vw)", [media.portrait]: "min(145vw, 900px)" },
     maxHeight: "230vw",
     backgroundColor: "#ccefff",
     backgroundImage: { default: null, [media.portrait]: "linear-gradient(#b7e5fe, #c5edff 49%, #9ad3ff)" },
     color: "#001b42",
+    "::after": {
+      content: '""',
+      position: "absolute",
+      pointerEvents: "none",
+      insetInline: 0,
+      top: "100%",
+      transform: "translateY(-50%)",
+      height: { default: "min(8.33vw, 13svh)", [media.compact]: "min(21vw, 11svh)" },
+      backgroundImage: {
+        default: "url(/hero/sea-foam.webp)",
+        [media.compact]: "url(/hero/sea-foam-narrow.webp)",
+      },
+      backgroundSize: "100% 100%",
+    },
   },
   info: {
     position: "absolute",
