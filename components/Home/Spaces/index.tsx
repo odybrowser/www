@@ -5,7 +5,7 @@ import { styles } from "./styles";
 export function Spaces() {
   return (
     <section id="spaces" {...stylex.props(styles.section)}>
-      <div {...stylex.props(styles.copy)}>
+      <div {...stylex.props(styles.copy, styles.transition)}>
         <h2 {...stylex.props(styles.title)}>
           A Space for <br />
           <i {...stylex.props(styles.emphasis)}>every plan.</i>
@@ -17,9 +17,9 @@ export function Spaces() {
           Explore all features <span aria-hidden="true">→</span>
         </Link>
       </div>
-      <picture {...stylex.props(styles.browser)}>
+      <picture {...stylex.props(styles.browser, styles.transition)}>
         <source
-          media="(max-width: 780px), (orientation: portrait)"
+          media="(max-width: 560px), (orientation: portrait)"
           srcSet="/hero/weekend-narrow.webp"
           width={1316}
           height={1128}
@@ -29,7 +29,7 @@ export function Spaces() {
           src="/hero/weekend.webp"
           width={2040}
           height={1226}
-          loading="lazy"
+          fetchPriority="high"
           alt="Ody’s Weekend Space with four Favorites, pinned trip notes and a guide to Milos."
         />
       </picture>
