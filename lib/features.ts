@@ -132,22 +132,22 @@ export const CHAPTERS: Chapter[] = [
 /** The three the home page plays; `id` is the feature's card on the features page. */
 export const PREVIEWS: { id: string; name: string; title: [string, string]; text: string }[] = [
   {
-    id: "spaces",
-    name: "Spaces",
-    title: ["One swipe to", "the weekend."],
-    text: "Move from project tabs to trip plans. Each Space keeps its own tabs and colour.",
+    id: "split-view",
+    name: "Split View",
+    title: ["Side", "by side."],
+    text: "Drag a tab to the edge of the window to open Split View.",
   },
   {
     id: "peek",
     name: "Peek",
-    title: ["Follow a link.", "Keep your place."],
-    text: "Shift-click a link to open it over the page you’re reading. Dismiss it and carry on.",
+    title: ["Take a", "Peek."],
+    text: "Shift-click a link to preview it without losing your place.",
   },
   {
     id: "picture-in-picture",
     name: "Picture-in-picture",
-    title: ["Change tabs.", "Keep watching."],
-    text: "Switch away from a playing video. It follows you in a small floating window.",
+    title: ["Keep", "watching."],
+    text: "Picture-in-picture keeps your video in view when you switch tabs.",
   },
 ];
 
