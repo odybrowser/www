@@ -30,7 +30,7 @@ pnpm check      # Biome and TypeScript
 ## Components and styles
 
 - Each component is a folder with an `index.tsx` and a `styles.ts`, plus a hook when it has logic of its own.
-  A component's folder holds the components only it renders, so `Home/InsideOdy/Previews/PreviewRow/` is
+  A component's folder holds the components only it renders, so `Home/FeatureFilms/Film/` is
   part of the home page and nothing else.
 - Components that more than one parent renders sit in their nearest shared folder: `Features/Chip/` serves
   both card and inventory, and the drawn window, `Nav`, `Footer` and `Fit` sit at the top of `components/`.
@@ -60,7 +60,11 @@ pnpm check      # Biome and TypeScript
 
 ## Feature visuals
 
-Each card shows the first of these that exists:
+The homepage films in `public/clips/milos/` combine Ody's Weekend window capture with illustrated
+travel pages and browser interactions. Each has a WebP poster, a VP9 WebM and an H.264 MP4.
+They play one at a time as they come into view. Reduced motion keeps the posters until someone presses play.
+
+Each card on the features page shows the first of these that exists:
 
 1. A recording at `public/clips/<card id>.mp4`. A matching VP9 `.webm` takes priority when supported, and a `.webp` supplies the poster.
 2. A drawing from `components/scenes.tsx`.
