@@ -11,7 +11,7 @@ export function Spaces() {
           <i {...stylex.props(styles.emphasis)}>every plan.</i>
         </h2>
         <p {...stylex.props(styles.text)}>
-          Ody is a Mac browser with separate Spaces for work and weekends. Swipe to switch between them.
+          Give each Space its own tabs and profile. Switch with a two-finger swipe on the sidebar.
         </p>
         <Link {...stylex.props(styles.link)} href="/features/">
           Explore all features <span aria-hidden="true">→</span>

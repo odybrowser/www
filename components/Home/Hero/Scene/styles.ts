@@ -7,7 +7,7 @@ export const styles = stylex.create({
     zIndex: -1,
     insetInline: 0,
     bottom: 0,
-    height: { default: "100%", [media.portrait]: "min(90%, 169vw)" },
+    height: { default: "100%", [media.portrait]: "min(81%, 169vw)" },
     maskImage: { default: null, [media.portrait]: "linear-gradient(transparent, #000 27%)" },
     "::after": {
       content: '""',
@@ -23,7 +23,7 @@ export const styles = stylex.create({
     objectFit: "cover",
     objectPosition: {
       default: "50% 43%",
-      "@media (min-aspect-ratio: 168/100)": "50% 60%",
+      "@media (min-aspect-ratio: 168/100) and (min-height: 531px)": "50% 50%",
       [media.portrait]: "40% 50%",
     },
   },
