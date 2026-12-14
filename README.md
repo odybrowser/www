@@ -53,9 +53,10 @@ pnpm check      # Biome and TypeScript
   Cloudflare makes its DNS record and certificate.
 - `www.odybrowser.com` is a proxied `AAAA 100::` record with a Single Redirect rule to `https://odybrowser.com`,
   both set in the Cloudflare dashboard, not here.
-- Until launch, `odybrowser.com` shows a holding page from `worker/index.ts`.
+- Until launch, `odybrowser.com` shows a holding page with the latest Mac download and release notes.
+  `worker/index.ts` serves the static HTML built from `app/coming-soon/`.
   The site itself is at https://www.odybrowser.workers.dev.
-- To launch: delete `worker/index.ts`, remove `main`, `assets.binding` and `assets.run_worker_first` from
+- To launch: delete `worker/index.ts` and `app/coming-soon/`, remove `main`, `assets.binding` and `assets.run_worker_first` from
   `wrangler.jsonc`, and change the smoke test to check pages on `odybrowser.com`.
 
 ## Feature visuals

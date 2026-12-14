@@ -43,5 +43,8 @@ jobs:
             expect 200 "$site$page"
           done
           expect 404 "$site/no-such-page/"
-          curl -fsS --retry 10 --retry-delay 30 --retry-all-errors https://odybrowser.com/ | grep -q "Coming soon"
+          curl -fsS --retry 10 --retry-delay 30 --retry-all-errors https://odybrowser.com/ -o holding.html
+          grep -q "Coming soon" holding.html
+          grep -q 'href="https://github.com/odybrowser/ody/releases/download/.*\.dmg"' holding.html
+          grep -q 'href="https://github.com/odybrowser/ody/releases/tag/.*">Release notes' holding.html
           echo "200 https://odybrowser.com/ (holding page)"
