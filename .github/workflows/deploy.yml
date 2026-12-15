@@ -48,3 +48,7 @@ jobs:
           grep -q 'href="https://github.com/odybrowser/ody/releases/download/.*\.dmg"' holding.html
           grep -q 'href="https://github.com/odybrowser/ody/releases/tag/.*">Release notes' holding.html
           echo "200 https://odybrowser.com/ (holding page)"
+          curl -fsS --retry 10 --retry-delay 30 --retry-all-errors https://odybrowser.com/updates.xml -o updates.xml
+          cmp updates.xml out/updates.xml
+          grep -q 'enclosure url="https://github.com/odybrowser/ody/releases/download/' updates.xml
+          echo "200 https://odybrowser.com/updates.xml (update feed)"

@@ -8,7 +8,8 @@ interface Env {
 export default {
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url);
-    if (url.hostname !== "odybrowser.com" || url.pathname === "/icon.png") return env.ASSETS.fetch(request);
+    if (url.hostname !== "odybrowser.com" || ["/icon.png", "/updates.xml"].includes(url.pathname))
+      return env.ASSETS.fetch(request);
     url.pathname = "/coming-soon/";
     const page = await env.ASSETS.fetch(new Request(url, request));
     const response = new Response(page.body, page);
