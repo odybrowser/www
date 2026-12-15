@@ -26,9 +26,15 @@ export async function downloadUrl(): Promise<string> {
 /** The newest ody release's Sparkle feed, which points at an archive on that same release. */
 export async function updateFeed(): Promise<string> {
   // A release without a feed fails the build, so the deployed feed stays on the last release that had one.
-  const feed = (await latestRelease())?.assets.find((asset) => asset.name === "updates.xml");
+  const assets = (await latestRelease())?.assets ?? [];
+  const feed = assets.find((asset) => asset.name === "updates.xml");
   if (!feed) throw new Error("The latest release has no updates.xml");
   const response = await fetch(feed.browser_download_url);
   if (!response.ok) throw new Error(`Update feed: ${response.status} from ${feed.browser_download_url}`);
-  return response.text();
+  const xml = await response.text();
+  for (const [, url] of xml.matchAll(/<enclosure url="([^"]+)"/g)) {
+    if (!assets.some((asset) => asset.browser_download_url === url))
+      throw new Error(`Update feed: ${url} is not on the latest release`);
+  }
+  return xml;
 }
