@@ -15,11 +15,11 @@ pnpm check      # Biome and TypeScript
 ## Pages
 
 - `/` is the home page: the hero and three feature previews.
-- `/features/` has a card for each headline feature, then every row of the feature inventory.
+- `/features/` shows three postcard demos above a searchable directory of every feature.
 
 ## Where the content comes from
 
-- **Headline cards** are written by hand in `lib/features.ts`.
+- **Preview descriptions and anchors** are keyed by inventory feature name in `lib/features.ts`.
 - **The full list and its counts** are read at build time from
   [`docs/features/README.md`](https://github.com/odybrowser/ody/blob/main/docs/features/README.md)
   in the `ody` repository. To build offline, point `ODY_INVENTORY` at a local copy of that file.
@@ -32,8 +32,8 @@ pnpm check      # Biome and TypeScript
 - Each component is a folder with an `index.tsx` and a `styles.ts`, plus a hook when it has logic of its own.
   A component's folder holds the components only it renders, so `Home/FeatureFilms/Film/` is
   part of the home page and nothing else.
-- Components that more than one parent renders sit in their nearest shared folder: `Features/Chip/` serves
-  both card and inventory, and the drawn window, `Nav`, `Footer` and `Fit` sit at the top of `components/`.
+- Shared components live in their nearest shared folder. The drawn window, `Nav`, `Footer` and `Fit`
+  sit at the top of `components/`.
 - The pages in `app/` fetch data and render one component each.
 - Styles are written with [StyleX](https://stylexjs.com) and compiled to static CSS at build time.
 - `styles/tokens.stylex.ts` has the colours, fonts, spacing and the media queries more than one file uses.
@@ -65,11 +65,9 @@ The homepage films in `public/clips/milos/` combine Ody's Weekend window capture
 travel pages and browser interactions. Each has a WebP poster, a VP9 WebM and an H.264 MP4.
 They play one at a time as they come into view. Reduced motion keeps the posters until someone presses play.
 
-Each card on the features page shows the first of these that exists:
-
-1. A recording at `public/clips/<card id>.mp4`. A matching VP9 `.webm` takes priority when supported, and a `.webp` supplies the poster.
-2. A drawing from `components/scenes.tsx`.
-3. A "Recording coming" placeholder.
+The Features page reuses the three Milos films. Hover to play or select a postcard to open the larger player.
+The directory uses recordings from `public/clips/`, drawings from `components/Features/Postcard/Scenes/`,
+and support notes from the inventory. Keep the keys in `lib/features.ts` in sync when inventory rows are renamed.
 
 Recordings must be made in Ody. Arc's own footage is not used here.
 
