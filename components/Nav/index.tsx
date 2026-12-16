@@ -8,23 +8,31 @@ export function Nav({ current }: { current: "home" | "features" }) {
   const home = current === "home";
   const links = (
     <>
-      <Link href="/features/" {...stylex.props(styles.item, !home && styles.itemOn)}>
+      <Link
+        href="/features/"
+        aria-current={home ? undefined : "page"}
+        {...stylex.props(styles.item, !home && styles.itemOn)}
+      >
         Features
       </Link>
       <a {...stylex.props(styles.item)} href={DOCS}>
         {home ? "Docs" : "Docs ↗"}
       </a>
-      {home && (
-        <a {...stylex.props(styles.item)} href={REPO}>
-          GitHub <span aria-hidden="true">↗</span>
-        </a>
-      )}
+      <a {...stylex.props(styles.item)} href={REPO}>
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
     </>
   );
   return (
-    <nav {...stylex.props(styles.nav, home && styles.home)}>
-      <Link href="/" {...stylex.props(styles.logo, home && styles.homeLogo)}>
-        <Image src="/icon.png" alt="" width={32} height={32} {...stylex.props(home && styles.homeIcon)} />
+    <nav {...stylex.props(styles.nav, home ? styles.home : styles.features)}>
+      <Link href="/" {...stylex.props(styles.logo, home ? styles.homeLogo : styles.featuresLogo)}>
+        <Image
+          src="/icon.png"
+          alt=""
+          width={32}
+          height={32}
+          {...stylex.props(home ? styles.homeIcon : styles.featuresIcon)}
+        />
         Ody
       </Link>
       {home ? (

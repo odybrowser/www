@@ -48,12 +48,6 @@ export async function inventory(): Promise<Row[]> {
   return rows;
 }
 
-export const tally = (rows: Row[]) => ({
-  ok: rows.filter((r) => r.status === "ok").length,
-  part: rows.filter((r) => r.status === "part").length,
-  none: rows.filter((r) => r.status === "none").length,
-});
-
 /** The rows grouped by the inventory section they come from, in order. */
 export const groupSections = (rows: Row[]) =>
   [...new Set(rows.map((row) => row.section))].map((name) => ({
