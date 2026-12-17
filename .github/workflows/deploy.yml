@@ -48,7 +48,18 @@ jobs:
           grep -q 'href="https://github.com/odybrowser/ody/releases/download/.*\.dmg"' holding.html
           grep -q 'href="https://github.com/odybrowser/ody/releases/tag/.*">Release notes' holding.html
           echo "200 https://odybrowser.com/ (holding page)"
-          curl -fsS --retry 10 --retry-delay 30 --retry-all-errors https://odybrowser.com/updates.xml -o updates.xml
+
+          # Cloudflare can return 200 with the previous feed just after deployment.
+          fetch_feed() {
+            curl -fsS --retry 10 --retry-delay 30 --retry-all-errors https://odybrowser.com/updates.xml -o updates.xml
+          }
+          fetch_feed
+          for attempt in {1..12}; do
+            cmp -s updates.xml out/updates.xml && break
+            echo "Update feed differs, retrying in 5 seconds ($attempt/12)"
+            sleep 5
+            fetch_feed
+          done
           cmp updates.xml out/updates.xml
           grep -q 'enclosure url="https://github.com/odybrowser/ody/releases/download/' updates.xml
           echo "200 https://odybrowser.com/updates.xml (update feed)"
