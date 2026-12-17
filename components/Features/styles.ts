@@ -1,19 +1,43 @@
 import * as stylex from "@stylexjs/stylex";
-import { font, space } from "@/styles/tokens.stylex";
+import { media } from "@/styles/tokens.stylex";
 
-/** A chapter of the page: the headline chapters and the inventory after them. */
-export const chapter = stylex.create({
-  chapter: {
-    padding: `clamp(48px, 6vw, 70px) ${space.gutter} 0`,
-    // Leaves room for the sticky bar when a link jumps here.
-    scrollMarginTop: 40,
+export const styles = stylex.create({
+  page: {
+    isolation: "isolate",
+    overflowX: "clip",
+    backgroundColor: "#fdfaf6",
+    color: "#00183e",
+    minHeight: "100svh",
+    paddingBottom: 60,
   },
-  label: {
-    display: "block",
+  wrap: {
+    maxWidth: 1400,
+    width: { default: "91%", [media.compact]: "90%" },
+    marginInline: "auto",
   },
-  title: {
-    font: `400 clamp(32px, 3.9vw, 46px) / 1.05 ${font.serif}`,
-    letterSpacing: "-0.025em",
-    margin: "12px 0 28px",
+  sky: {
+    position: "absolute",
+    pointerEvents: "none",
+    inset: "0 0 auto",
+    height: { default: "clamp(520px, 49vw, 760px)", [media.compact]: "calc(270px + 96vw)" },
+    zIndex: -1,
+    backgroundImage: "linear-gradient(#fdfaf6 4%, #eaf7fe 16%, #cceeff 33%, #b0e4ff 70%, #caedff 87%, #fdfaf6)",
   },
+  searchSky: {
+    height: "max(100svh, min(80vw, 1220px))",
+    backgroundImage: "radial-gradient(ellipse 69% 63% at 89% 48%, #a2ddff 0%, #cbeeff 52%, transparent 100%)",
+  },
+  gallery: {
+    display: "grid",
+    gridTemplateColumns: { default: "repeat(3,minmax(0,1fr))", [media.compact]: "1fr" },
+    gap: { default: "clamp(12px, 1.2vw, 20px)", [media.compact]: 12 },
+    marginBottom: { default: "clamp(32px,3.3vw,54px)", [media.compact]: 32 },
+  },
+  source: {
+    display: "inline-block",
+    marginTop: 40,
+    color: "#235891",
+    textDecoration: { default: "none", ":hover": "underline" },
+  },
+  footer: { paddingInline: 0 },
 });

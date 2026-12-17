@@ -74,7 +74,22 @@ export const styles = stylex.create({
     padding: "6px 0",
     boxShadow: { default: null, ":hover": `inset 0 -1.5px 0 ${color.ink}` },
   },
-  itemOn: {
-    boxShadow: `inset 0 -1.5px 0 ${color.ink}`,
+  features: {
+    padding: "6px 0",
+    borderBottomWidth: 1,
+    borderBottomStyle: "solid",
+    borderBottomColor: "#b7cce4",
+    gap: "clamp(12px,3vw,48px)",
+    fontSize: "clamp(13px,1.42vw,21px)",
+    fontWeight: 450,
+    letterSpacing: "-0.022em",
   },
+  featuresLogo: {
+    fontFamily: font.display,
+    fontSize: "clamp(26px,2.6vw,40px)",
+    letterSpacing: "-0.045em",
+    gap: "0.12em",
+  },
+  featuresIcon: { width: "1.35em", height: "auto" },
+  itemOn: { fontWeight: 650, boxShadow: "inset 0 -2px 0 #065ec8" },
 });
