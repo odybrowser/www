@@ -10,12 +10,15 @@ export const styles = stylex.create({
     font: `560 16px / 1 ${font.sans}`,
   },
   logo: {
-    font: `400 36px / 1 ${font.serif}`,
+    font: `400 clamp(26px, 2.6vw, 40px) / 1 ${font.display}`,
+    color: "#00183e",
+    letterSpacing: "-0.045em",
     marginRight: "auto",
     display: "flex",
     alignItems: "center",
-    gap: 9,
+    gap: "0.12em",
   },
+  icon: { width: "1.35em", height: "auto" },
   home: {
     position: "absolute",
     insetInline: { default: "4.9%", [media.portrait]: "6%" },
@@ -24,17 +27,6 @@ export const styles = stylex.create({
     fontSize: { default: "clamp(16px, 1.56vw, 26px)", [media.landscapePhone]: "clamp(13px, 2.25vw, 16px)" },
     fontWeight: 540,
     letterSpacing: "-0.028em",
-  },
-  homeLogo: {
-    fontFamily: font.sans,
-    fontSize: { default: "clamp(34px, 3.1vw, 58px)", [media.portrait]: "clamp(31px, 8.8vw, 48px)" },
-    fontWeight: 775,
-    letterSpacing: "-0.056em",
-    gap: "0.18em",
-  },
-  homeIcon: {
-    width: "1.15em",
-    height: "auto",
   },
   links: {
     position: "absolute",
@@ -84,12 +76,5 @@ export const styles = stylex.create({
     fontWeight: 450,
     letterSpacing: "-0.022em",
   },
-  featuresLogo: {
-    fontFamily: font.display,
-    fontSize: "clamp(26px,2.6vw,40px)",
-    letterSpacing: "-0.045em",
-    gap: "0.12em",
-  },
-  featuresIcon: { width: "1.35em", height: "auto" },
   itemOn: { fontWeight: 650, boxShadow: "inset 0 -2px 0 #065ec8" },
 });
