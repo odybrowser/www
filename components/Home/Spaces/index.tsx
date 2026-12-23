@@ -1,23 +1,11 @@
 import * as stylex from "@stylexjs/stylex";
-import Link from "next/link";
+import { Demo } from "./Demo";
 import { styles } from "./styles";
 
 export function Spaces() {
   return (
     <section id="spaces" {...stylex.props(styles.section)}>
-      <div {...stylex.props(styles.copy, styles.transition)}>
-        <h2 {...stylex.props(styles.title)}>
-          A Space for <br />
-          <i {...stylex.props(styles.emphasis)}>every plan.</i>
-        </h2>
-        <p {...stylex.props(styles.text)}>
-          Give each Space its own tabs and profile. Switch with a two-finger swipe on the sidebar.
-        </p>
-        <Link {...stylex.props(styles.link)} href="/features/">
-          Explore all features <span aria-hidden="true">→</span>
-        </Link>
-      </div>
-      <picture {...stylex.props(styles.browser, styles.transition)}>
+      <picture {...stylex.props(styles.browser)}>
         <source
           media="(max-width: 560px), (orientation: portrait)"
           srcSet="/hero/weekend-narrow.webp"
@@ -33,6 +21,18 @@ export function Spaces() {
           alt="Ody’s Weekend Space with four Favorites, pinned trip notes and a guide to Milos."
         />
       </picture>
+      <div {...stylex.props(styles.showcase)}>
+        <div {...stylex.props(styles.copy)}>
+          <h2 {...stylex.props(styles.title)}>
+            A Space for <br />
+            <i {...stylex.props(styles.emphasis)}>every plan.</i>
+          </h2>
+          <p {...stylex.props(styles.text)}>
+            Give each Space its own colors and tabs. Swipe with two fingers on the sidebar to switch.
+          </p>
+        </div>
+        <Demo />
+      </div>
     </section>
   );
 }
