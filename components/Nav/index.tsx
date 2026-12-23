@@ -25,14 +25,8 @@ export function Nav({ current }: { current: "home" | "features" }) {
   );
   return (
     <nav {...stylex.props(styles.nav, home ? styles.home : styles.features)}>
-      <Link href="/" {...stylex.props(styles.logo, home ? styles.homeLogo : styles.featuresLogo)}>
-        <Image
-          src="/icon.png"
-          alt=""
-          width={32}
-          height={32}
-          {...stylex.props(home ? styles.homeIcon : styles.featuresIcon)}
-        />
+      <Link href="/" {...stylex.props(styles.logo)}>
+        <Image src="/icon.png" alt="" width={32} height={32} {...stylex.props(styles.icon)} />
         Ody
       </Link>
       {home ? (
