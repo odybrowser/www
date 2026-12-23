@@ -1,0 +1,152 @@
+import * as stylex from "@stylexjs/stylex";
+import { font, media } from "@/styles/tokens.stylex";
+
+const stacked = "@media (max-width: 900px)";
+const hover = "@media (hover: hover) and (prefers-reduced-motion: no-preference)";
+const blue = "#2455b5";
+const sky = "linear-gradient(#fffcf6, transparent 12%)";
+
+const pulse = stylex.keyframes({
+  from: { scale: 0.75 },
+  "44%": { scale: 1.32 },
+  to: { scale: 1 },
+});
+
+export const styles = stylex.create({
+  section: {
+    paddingInline: { default: "max(8%, (100% - 1400px) / 2)", [stacked]: "max(5%, (100% - 620px) / 2)" },
+    paddingTop: "clamp(48px, 5vw, 94px)",
+    paddingBottom: { default: "max(125px, 12.8vw)", [stacked]: "max(112px, 26vw)" },
+    backgroundImage: {
+      default: `${sky}, url(/basics/coast.webp)`,
+      [stacked]: `${sky}, url(/basics/coast-mobile.webp)`,
+    },
+    backgroundSize: "100% 100%, cover",
+    backgroundPosition: "center bottom",
+    backgroundRepeat: "no-repeat",
+    backgroundColor: "#e8eeff",
+    color: "#001b42",
+    textAlign: "center",
+  },
+  series: {
+    display: "block",
+    color: blue,
+    fontSize: "clamp(11px, 1.04vw, 16px)",
+    fontWeight: 700,
+    letterSpacing: "0.22em",
+    textTransform: "uppercase",
+  },
+  title: {
+    fontFamily: font.display,
+    fontSize: { default: "clamp(42px, 4.65vw, 78px)", [stacked]: "min(10.4vw, 56px)" },
+    lineHeight: 1.04,
+    fontWeight: 400,
+    letterSpacing: "-0.044em",
+    WebkitTextStrokeWidth: "0.008em",
+    margin: "0.33em 0 0",
+  },
+  emphasis: {
+    color: blue,
+  },
+  grid: {
+    display: "grid",
+    gridTemplateColumns: { default: "repeat(4, minmax(0, 1fr))", [stacked]: "repeat(2, minmax(0, 1fr))" },
+    marginTop: "clamp(34px, 4vw, 70px)",
+    columnGap: { default: "min(1.8vw, 30px)", [stacked]: "5%" },
+    rowGap: "clamp(28px, 7vw, 42px)",
+  },
+  demo: {
+    "--scale": { default: "1", [hover]: { ":hover": "1.045", ":focus-visible": "1.045" } },
+    "--delay": { default: "0ms", [hover]: { ":hover": "160ms" } },
+    "--show-control": { default: "1", [hover]: { default: "0", ":focus-visible": "1" } },
+    position: "relative",
+    display: "flex",
+    flexDirection: "column",
+    lineHeight: 1.25,
+    padding: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    color: "inherit",
+    fontFamily: "inherit",
+    cursor: "pointer",
+    outlineColor: blue,
+    outlineOffset: 6,
+    borderRadius: 10,
+  },
+  frame: {
+    display: "block",
+    position: "relative",
+    transformOrigin: "center bottom",
+    borderRadius: "clamp(6px, 0.65vw, 12px)",
+    boxShadow: "0 2px 5px #06295212, 0 12px 24px -8px #06295230",
+    transform: "scale(var(--scale))",
+    transition: { default: "transform 250ms cubic-bezier(.2,.8,.2,1) var(--delay)", [media.calm]: "none" },
+  },
+  video: {
+    display: "block",
+    width: "100%",
+    aspectRatio: "696 / 500",
+    borderRadius: "inherit",
+    backgroundColor: "#cce8f8",
+  },
+  marker: {
+    position: "absolute",
+    translate: "-50% -50%",
+    width: "max(10px, 4.6%)",
+    aspectRatio: "1",
+    borderRadius: "50%",
+    backgroundColor: "#ffca17",
+    boxShadow: "inset 0 0 0 clamp(1px, 0.1vw, 2px) white, 0 1px 5px #2f1c0059",
+    transition: { default: "opacity 120ms", [media.calm]: "none" },
+    "::before": {
+      content: '""',
+      position: "absolute",
+      inset: "-48%",
+      borderRadius: "50%",
+      boxShadow: "0 0 0 1px #ffcb3ae6",
+    },
+    "::after": {
+      content: '""',
+      position: "absolute",
+      inset: "-92%",
+      borderRadius: "50%",
+      boxShadow: "0 0 0 1px #ffcb3a99",
+    },
+  },
+  hidden: { opacity: 0 },
+  pulse: {
+    animationName: { default: pulse, [media.calm]: "none" },
+    animationDuration: "550ms",
+    animationTimingFunction: "ease-out",
+  },
+  indicator: {
+    position: "absolute",
+    right: "4%",
+    bottom: "5%",
+    display: "grid",
+    placeItems: "center",
+    color: "white",
+    backgroundColor: "#001b42c9",
+    borderRadius: "50%",
+    width: "clamp(24px, 10%, 42px)",
+    aspectRatio: "1",
+    opacity: "var(--show-control)",
+  },
+  result: {
+    marginTop: { default: "min(1.48vw, 25px)", [stacked]: "clamp(10px, 3vw, 17px)" },
+    fontSize: { default: "clamp(16px, 1.48vw, 24px)", [stacked]: "clamp(14px, 4vw, 20px)" },
+    fontWeight: 700,
+    letterSpacing: "-0.02em",
+  },
+  gesture: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "0.32em",
+    marginTop: "0.23em",
+    fontSize: { default: "clamp(14px, 1.32vw, 21px)", [stacked]: "clamp(13px, 3.55vw, 18px)" },
+    fontWeight: 500,
+    letterSpacing: "-0.018em",
+    color: blue,
+  },
+});

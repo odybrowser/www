@@ -14,7 +14,7 @@ pnpm check      # Biome and TypeScript
 
 ## Pages
 
-- `/` is the home page: the hero and three feature previews.
+- `/` shows the hero, Spaces, three feature previews and the Ody Basics link shortcuts.
 - `/features/` shows three postcard demos above a searchable directory of every feature.
 
 ## Where the content comes from
@@ -64,6 +64,13 @@ pnpm check      # Biome and TypeScript
 The homepage films in `public/clips/milos/` combine Ody's Weekend window capture with illustrated
 travel pages and browser interactions. Each has a WebP poster, a VP9 WebM and an H.264 MP4.
 They play one at a time as they come into view. Reduced motion keeps the posters until someone presses play.
+
+Ody Basics uses four silent Ody recordings in `public/clips/basics/`. Each poster shows the result.
+The desktop and mobile coastline illustrations in `public/basics/` sit behind the demos.
+The gold markers use percentages of the video frame so they stay aligned as the previews resize.
+Hover to play one demo once. The marker fades out during playback and pulses once at the end.
+Moving the pointer away restores the result. Tap or use the keyboard to play or stop a demo.
+Reduced motion disables hover playback, enlargement and the pulse.
 
 The Features page reuses the three Milos films. Hover to play or select a postcard to open the larger player.
 The directory uses recordings from `public/clips/`, drawings from `components/Features/Postcard/Scenes/`,
