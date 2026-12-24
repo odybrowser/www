@@ -1,7 +1,5 @@
 import { Footer } from "@/components/Footer";
 import { type ClipAsset, getClip } from "@/lib/clips";
-import type { Row } from "@/lib/inventory";
-import { catalog } from "./catalog";
 import { Explorer } from "./Explorer";
 import "./guide.css";
 
@@ -16,7 +14,7 @@ const films = [
   "import",
 ];
 
-export function Features({ rows, download }: { rows: Row[]; download: string }) {
+export function Features({ download }: { download: string }) {
   const clips: Record<string, ClipAsset> = {};
   for (const id of films) {
     const clip = getClip(id);
@@ -25,7 +23,7 @@ export function Features({ rows, download }: { rows: Row[]; download: string }) 
   return (
     <main className="feature-page">
       <div className="feature-guide">
-        <Explorer groups={catalog(rows)} clips={clips} download={download} />
+        <Explorer clips={clips} download={download} />
       </div>
       <Footer download={download} />
     </main>
