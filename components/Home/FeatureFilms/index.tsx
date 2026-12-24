@@ -2,10 +2,10 @@
 
 import * as stylex from "@stylexjs/stylex";
 import { PREVIEWS } from "@/lib/features";
+import { useFilmPlayback } from "../useFilmPlayback";
 import { Film } from "./Film";
 import { SailingRoute } from "./SailingRoute";
 import { styles } from "./styles";
-import { useFilmPlayback } from "./useFilmPlayback";
 
 export function FeatureFilms() {
   const { section, toggle } = useFilmPlayback();
