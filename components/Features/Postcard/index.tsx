@@ -7,16 +7,15 @@ import { category, type Entry, statuses } from "../entries";
 import { SCENES } from "./Scenes";
 import { stamps, styles } from "./styles";
 
-type Props = { entry: Entry; onExpand?: () => void; play?: boolean };
+type Props = { entry: Entry; play?: boolean };
 
-export function Postcard({ entry, onExpand, play }: Props) {
+export function Postcard({ entry, play }: Props) {
   const { detail, clip, feature, note, status, section } = entry;
   const id = detail?.id;
   const title = detail?.title ?? feature;
   const scene = status !== "none" && id && SCENES[id];
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
-  const compact = Boolean(onExpand);
   const stamp = id === "split-view" || id === "peek" || id === "picture-in-picture" ? stamps[id] : stamps.chapel;
   const illustrated = Boolean(clip || scene);
   const anchor = section
@@ -24,34 +23,13 @@ export function Postcard({ entry, onExpand, play }: Props) {
     .replace(/[^a-z0-9 -]/g, "")
     .replaceAll(" ", "-");
 
-  useEffect(() => {
-    const player = video.current;
-    if (!player || !compact) return;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const pause = () => player.pause();
-    motion.addEventListener("change", pause);
-    document.addEventListener("visibilitychange", pause);
-    return () => {
-      motion.removeEventListener("change", pause);
-      document.removeEventListener("visibilitychange", pause);
-    };
-  }, [compact]);
-
   function start() {
     void video.current?.play().catch(() => setPlaying(false));
   }
 
   return (
-    <article
-      id={compact ? id : undefined}
-      {...stylex.props(
-        styles.stack,
-        compact && styles.compact,
-        compact && id === "split-view" && styles.first,
-        compact && id === "picture-in-picture" && styles.last,
-      )}
-    >
-      <div {...stylex.props(styles.paper, compact && styles.small)}>
+    <article {...stylex.props(styles.stack)}>
+      <div {...stylex.props(styles.paper)}>
         {clip ? (
           <div {...stylex.props(styles.frame)}>
             <Recording
@@ -64,15 +42,13 @@ export function Postcard({ entry, onExpand, play }: Props) {
               onEmptied={() => setPlaying(false)}
               {...stylex.props(styles.video, Boolean(detail?.caption) && styles.milos)}
             />
-            {!compact && (
-              <button
-                type="button"
-                aria-label={`${playing ? "Pause" : "Play"} ${title}`}
-                onClick={() => (playing ? video.current?.pause() : start())}
-                {...stylex.props(styles.control)}
-              />
-            )}
-            <span aria-hidden="true" {...stylex.props(styles.play, compact && playing && styles.hide)}>
+            <button
+              type="button"
+              aria-label={`${playing ? "Pause" : "Play"} ${title}`}
+              onClick={() => (playing ? video.current?.pause() : start())}
+              {...stylex.props(styles.control)}
+            />
+            <span aria-hidden="true" {...stylex.props(styles.play)}>
               <svg aria-hidden="true" viewBox="0 0 24 24" width="60%" fill="currentColor">
                 <path d={playing ? "M5 4h5v16H5zM14 4h5v16h-5z" : "M6 4v16l14-8z"} />
               </svg>
@@ -87,23 +63,21 @@ export function Postcard({ entry, onExpand, play }: Props) {
             </div>
           )
         )}
-        <div {...stylex.props(styles.caption, compact && styles.byline)}>
+        <div {...stylex.props(styles.caption)}>
           <div {...stylex.props(styles.copy)}>
             {!illustrated && (
               <span {...stylex.props(styles.kicker)}>
                 {category(section)} · {statuses[status]}
               </span>
             )}
-            <h3 {...stylex.props(styles.title, compact && styles.name, !illustrated && styles.long)}>{title}</h3>
-            {detail && status !== "none" && (
-              <p {...stylex.props(styles.text, compact && styles.short)}>{compact ? detail.caption : detail.text}</p>
-            )}
+            <h3 {...stylex.props(styles.title, !illustrated && styles.long)}>{title}</h3>
+            {detail?.text && status !== "none" && <p {...stylex.props(styles.text)}>{detail.text}</p>}
           </div>
-          <div aria-hidden="true" {...stylex.props(styles.shadow, compact && styles.corner)}>
+          <div aria-hidden="true" {...stylex.props(styles.shadow)}>
             <div {...stylex.props(styles.stamp, stamp)} />
           </div>
         </div>
-        {!compact && (!illustrated || note || status !== "ok") && (
+        {(!illustrated || note || status !== "ok") && (
           <div {...stylex.props(styles.details)}>
             {title !== feature && <p {...stylex.props(styles.description)}>{feature}</p>}
             <p {...stylex.props(styles.description)}>
@@ -116,28 +90,6 @@ export function Postcard({ entry, onExpand, play }: Props) {
               See the inventory for this category ↗
             </a>
           </div>
-        )}
-        {onExpand && (
-          <button
-            type="button"
-            aria-label={`Play ${title} in a larger preview`}
-            aria-haspopup="dialog"
-            onPointerEnter={(event) => {
-              if (
-                event.pointerType === "mouse" &&
-                matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches
-              )
-                start();
-            }}
-            onPointerLeave={() => {
-              if (video.current?.currentSrc) video.current.load();
-            }}
-            onClick={() => {
-              video.current?.pause();
-              onExpand();
-            }}
-            {...stylex.props(styles.control)}
-          />
         )}
       </div>
     </article>

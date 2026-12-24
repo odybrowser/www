@@ -2,6 +2,11 @@ export type Detail = { id: string; title: string; text?: string; caption?: strin
 
 /** Extra copy and existing feature anchors, keyed by the inventory's feature names. */
 export const DETAILS: Partial<Record<string, Detail>> = {
+  "Recent-tab switcher": {
+    id: "tab-switcher",
+    title: "Recent-tab switcher",
+    text: "Press Control-Tab to go back to your last tab. Hold Control and tap Tab to cycle through recent tabs.",
+  },
   "Pinned tabs": {
     id: "pinned",
     title: "Pinned tabs",

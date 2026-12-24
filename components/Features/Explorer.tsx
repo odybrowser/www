@@ -1,17 +1,17 @@
 "use client";
 
 import * as stylex from "@stylexjs/stylex";
-import { useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { INVENTORY } from "@/lib/site";
 import { Directory } from "./Directory";
 import { type Entry, search } from "./entries";
-import { Postcard, PreviewDialog } from "./Postcard";
+import { PreviewDialog } from "./Postcard";
 import { Search } from "./Search";
 import { styles } from "./styles";
 
 type Group = { name: string; entries: Entry[] };
 
-export function Explorer({ groups, demos }: { groups: Group[]; demos: string[] }) {
+export function Explorer({ groups, children }: { groups: Group[]; children: ReactNode }) {
   const [query, setQuery] = useState("");
   const [section, setSection] = useState("");
   const [status, setStatus] = useState("");
@@ -40,38 +40,32 @@ export function Explorer({ groups, demos }: { groups: Group[]; demos: string[] }
 
   return (
     <>
-      <div {...stylex.props(styles.sky, filtering && styles.searchSky)} />
       <Search
         input={input}
-        total={entries.length}
+        filtering={filtering}
         query={query}
         onChange={(value) => {
           setQuery(value);
           setSelected(undefined);
         }}
       />
-      {!filtering && (
-        <section aria-label="Featured demos" {...stylex.props(styles.gallery)}>
-          {demos.map((id) => {
-            const demo = entries.find((entry) => entry.detail?.id === id && entry.clip);
-            return demo && <Postcard key={id} entry={demo} onExpand={() => setExpanded(demo)} />;
-          })}
-        </section>
-      )}
-      <Directory
-        groups={groups}
-        results={results}
-        section={section}
-        status={status}
-        filter={filter}
-        active={filtering ? active : undefined}
-        filtering={filtering}
-        reset={reset}
-        select={filtering ? setSelected : setExpanded}
-      />
-      <a {...stylex.props(styles.source)} href={INVENTORY}>
-        View the feature inventory on GitHub ↗
-      </a>
+      {!filtering && children}
+      <div {...stylex.props(styles.wrap, styles.directory)}>
+        <Directory
+          groups={groups}
+          results={results}
+          section={section}
+          status={status}
+          filter={filter}
+          active={filtering ? active : undefined}
+          filtering={filtering}
+          reset={reset}
+          select={filtering ? setSelected : setExpanded}
+        />
+        <a {...stylex.props(styles.source)} href={INVENTORY}>
+          View the feature inventory on GitHub ↗
+        </a>
+      </div>
       {expanded && <PreviewDialog entry={expanded} onClose={() => setExpanded(undefined)} />}
     </>
   );

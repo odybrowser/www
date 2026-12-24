@@ -18,7 +18,11 @@ export const category = (name: string) => categories[name] ?? name.split(":")[0]
 const normalize = (value: string) =>
   value
     .toLowerCase()
+    .replace(/⌃|\bctrl\b/g, " control ")
+    .replace(/⇥/g, " tab ")
+    .replace(/\bgmail\b/g, "google mail")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/\b(?:control tab|(?:i )?lost (?:a |my )?tab)\b/g, "recent tab")
     .replace(/\bpip\b/g, "picture in picture")
     .replace(/\bfavourite/g, "favorite")
     .replace(/\bcolour/g, "color")
@@ -34,7 +38,9 @@ export function search(entries: Entry[], query: string, section: string, status:
     if (section && section !== entry.section) return false;
     if (status && status !== entry.status) return false;
     const text = normalize(
-      [entry.feature, entry.detail?.title, entry.section, category(entry.section), entry.note].join(" "),
+      [entry.feature, entry.detail?.title, entry.detail?.text, entry.section, category(entry.section), entry.note].join(
+        " ",
+      ),
     );
     return words.every((word) => text.includes(word));
   });

@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { font, media } from "@/styles/tokens.stylex";
+import { font } from "@/styles/tokens.stylex";
 
 export const styles = stylex.create({
   stack: {
@@ -26,19 +26,6 @@ export const styles = stylex.create({
       transform: "rotate(4deg)",
     },
   },
-  compact: { "::before": { content: "none" }, "::after": { content: "none" } },
-  first: {
-    "::before": { content: '""', transform: "rotate(-4deg) translate(-1%,-1%)" },
-    "::after": { content: '""', transform: "rotate(5deg) translate(-1%,-1%)", clipPath: "inset(0 0 80% 0)" },
-  },
-  last: {
-    "::before": { content: '""', transform: "rotate(-5deg) translate(1%,1%)" },
-    "::after": {
-      content: '""',
-      transform: "rotate(-5deg) translate(3%,1%)",
-      clipPath: "polygon(86% 0,100% 0,100% 100%,0 100%,0 85%,86% 85%)",
-    },
-  },
   paper: {
     position: "relative",
     zIndex: 1,
@@ -48,17 +35,6 @@ export const styles = stylex.create({
     padding: "3cqw",
     borderRadius: "max(12px,2.6cqw)",
     boxShadow: "0 3px 8px #19437017, 0 12px 27px #00588536, inset 0 1px 2px #fff",
-  },
-  small: {
-    padding: "3.25cqw",
-    borderRadius: "3.3cqw",
-    "@media (max-width: 700px)": {
-      display: "grid",
-      gridTemplateColumns: "36% 1fr",
-      alignItems: "center",
-      padding: "2.3cqw",
-      gap: "3.5cqw",
-    },
   },
   frame: { borderRadius: "max(6px,1.6cqw)", position: "relative", overflow: "hidden" },
   milos: { aspectRatio: "972 / 750" },
@@ -92,7 +68,6 @@ export const styles = stylex.create({
     width: "clamp(23px,10%,56px)",
     aspectRatio: "1",
   },
-  hide: { opacity: 0 },
   caption: {
     display: "flex",
     alignItems: "center",
@@ -100,7 +75,6 @@ export const styles = stylex.create({
     padding: "3.4cqw 1.25cqw 0.9cqw",
     gap: "2cqw",
   },
-  byline: { padding: "3.2cqw 1.3cqw 0.4cqw", "@media (max-width: 700px)": { padding: 0 } },
   copy: { minWidth: 0 },
   title: {
     font: `400 8.5cqw/1.04 ${font.display}`,
@@ -108,21 +82,9 @@ export const styles = stylex.create({
     margin: 0,
     WebkitTextStrokeWidth: "0.008em",
   },
-  name: { fontSize: { default: "9.55cqw", [media.compact]: "6.55cqw" } },
   long: { fontSize: "clamp(25px, 6.7cqw, 46px)", textWrap: "balance", overflowWrap: "anywhere" },
   text: { fontSize: "clamp(15px, 3.35cqw, 24px)", letterSpacing: "-0.025em", lineHeight: 1.3, margin: "0.35em 0 0" },
-  short: { fontSize: { default: "4.55cqw", [media.compact]: "max(12px,3.65cqw)" } },
   shadow: { width: "20%", flexShrink: 0, filter: "drop-shadow(0 3px 4px #1829444d)", transform: "rotate(-6deg)" },
-  corner: {
-    width: "25%",
-    "@media (max-width: 700px)": {
-      position: "absolute",
-      width: "12%",
-      top: "-4%",
-      right: "-1.3%",
-      transform: "rotate(8deg)",
-    },
-  },
   stamp: {
     aspectRatio: "1.12",
     backgroundColor: "white",

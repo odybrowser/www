@@ -28,6 +28,14 @@ const onDesk = (si: number, children: ReactNode) => (
 
 /** Drawings for feature cards, 800 × 500 each, keyed by card id. They stand in until a card has a recording. */
 export const SCENES: Record<string, ReactNode> = {
+  "tab-switcher": (
+    <img
+      width="800"
+      height="500"
+      src="/features/tab-switcher.webp"
+      alt="Three recent tabs with Sailing trips selected."
+    />
+  ),
   spaces: onDesk(
     1,
     <>

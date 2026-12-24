@@ -15,7 +15,7 @@ pnpm check      # Biome and TypeScript
 ## Pages
 
 - `/` shows the hero, Spaces, three feature previews and the Ody Basics link shortcuts.
-- `/features/` shows three postcard demos above a searchable directory of every feature.
+- `/features/` shows the recent-tab switcher and grouped inline demos above a searchable directory of every feature.
 
 ## Where the content comes from
 
@@ -72,7 +72,9 @@ Hover to play one demo once. The marker fades out during playback and pulses onc
 Moving the pointer away restores the result. Tap or use the keyboard to play or stop a demo.
 Reduced motion disables hover playback, enlargement and the pulse.
 
-The Features page reuses the three Milos films. Hover to play or select a postcard to open the larger player.
+The Features page pairs illustrations in `public/features/` with inline Ody recordings.
+Hover to play, or tap or use the keyboard to start and stop a demo. Reduced motion disables hover playback.
+The guide checks its examples against supported inventory rows before showing each section.
 The directory uses recordings from `public/clips/`, drawings from `components/Features/Postcard/Scenes/`,
 and support notes from the inventory. Keep the keys in `lib/features.ts` in sync when inventory rows are renamed.
 
