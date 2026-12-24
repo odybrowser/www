@@ -18,7 +18,7 @@ export function shareMetadata(path: string): Metadata {
           width: 1200,
           height: 630,
           type: "image/jpeg",
-          alt: "Ody — Sail the web. An Ody browser window overlooking the coast of Milos.",
+          alt: "Ody — Sail the web. An open-source browser for Mac. Work, Studio and Weekend Spaces beside a sailboat.",
         },
       ],
     },
