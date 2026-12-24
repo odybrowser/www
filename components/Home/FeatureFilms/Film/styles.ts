@@ -1,20 +1,19 @@
 import * as stylex from "@stylexjs/stylex";
 import { font, media } from "@/styles/tokens.stylex";
 
-const tablet = "@media (min-width: 781px) and (max-width: 1030px) and (orientation: landscape)";
-
 export const styles = stylex.create({
   film: {
+    position: "relative",
     display: "flex",
     flexDirection: "column",
-    alignItems: { default: "stretch", [media.stacked]: "center" },
-    position: "relative",
-    width: "100%",
-    maxWidth: { default: null, [media.stacked]: 570 },
-    marginInline: "auto",
+    width: { default: "100%", [media.stacked]: "94%" },
+  },
+  peek: {
+    marginTop: { default: "6vw", [media.stacked]: 0 },
+    justifySelf: { default: "auto", [media.stacked]: "end" },
   },
   video: {
-    order: { default: 0, [media.stacked]: 1 },
+    order: 1,
     display: "block",
     width: "100%",
     aspectRatio: "972 / 750",
@@ -24,25 +23,21 @@ export const styles = stylex.create({
   },
   byline: {
     display: "flex",
-    width: "100%",
     alignItems: "center",
-    justifyContent: "space-between",
-    "::before": {
-      content: { default: null, [media.stacked]: '""' },
-      width: 44,
-    },
-    marginTop: { default: "clamp(18px, 2.18vw, 46px)", [tablet]: "1.42vw", [media.stacked]: 0 },
+    gap: { default: "1.8vw", [media.stacked]: "min(4vw, 28px)" },
+    justifyContent: { default: "start", [media.stacked]: "space-between" },
+    paddingInline: { default: "1vw 0", [media.stacked]: 0 },
+  },
+  peekByline: {
+    flexDirection: { default: "row", [media.stacked]: "row-reverse" },
+    justifyContent: "start",
   },
   title: {
     margin: 0,
     fontFamily: font.display,
-    fontSize: {
-      default: "clamp(27px, 3.46vw, 78px)",
-      [tablet]: "3.13vw",
-      [media.stacked]: "clamp(34px, 11.7vw, 68px)",
-    },
+    fontSize: { default: "4vw", [media.stacked]: "min(12.1vw, 72px)" },
     fontWeight: 400,
-    lineHeight: 0.99,
+    lineHeight: 1.04,
     letterSpacing: "-0.044em",
     WebkitTextStrokeWidth: "0.008em",
   },
@@ -50,46 +45,39 @@ export const styles = stylex.create({
     color: "#0956a5",
   },
   description: {
-    margin: { default: "0.72em 0 0", [tablet]: "0.35em 0 0", [media.stacked]: "16px auto 26px" },
-    maxWidth: "20.45em",
-    textAlign: { default: "left", [media.stacked]: "center" },
+    marginBlock: { default: "0.65em 1.25em", [media.stacked]: "0.65em 1em" },
+    marginLeft: { default: "1vw", [media.stacked]: 0 },
+    maxWidth: "20em",
     textWrap: "balance",
-    fontSize: {
-      default: "clamp(16px, 1.32vw, 25px)",
-      [tablet]: "clamp(14px, 1.67vw, 17px)",
-      [media.stacked]: "clamp(16px, 4.36vw, 20px)",
-    },
-    lineHeight: 1.45,
+    fontSize: { default: "max(14px, 1.42vw)", [media.stacked]: "clamp(16px, 4.36vw, 21px)" },
+    lineHeight: 1.35,
     letterSpacing: "-0.022em",
+  },
+  peekDescription: {
+    marginLeft: { default: "1vw", [media.stacked]: "calc(44px + min(4vw, 28px))" },
   },
   control: {
     display: "grid",
     placeItems: "center",
-    color: "#0956a5",
+    color: "white",
     flexShrink: 0,
-    width: { default: "clamp(44px, 3.3vw, 64px)", [media.stacked]: 44 },
+    width: { default: "max(44px, 3.65vw)", [media.stacked]: 44 },
     aspectRatio: "1",
-    marginRight: { default: -4, [media.stacked]: 0 },
     borderWidth: 0,
     padding: 0,
     borderRadius: "50%",
-    backgroundColor: { default: "transparent", ":hover": "#007bc514" },
+    backgroundColor: { default: "#095bb6", ":hover": "#003f91" },
     cursor: "pointer",
     outlineColor: "#0956a5",
-    transition: { default: "opacity 180ms", [media.calm]: "none" },
+    transition: { default: "background-color 180ms", [media.calm]: "none" },
     "::after": {
       content: '""',
       position: "absolute",
       inset: 0,
     },
   },
-  idle: {
-    "@media (hover: hover) and (prefers-reduced-motion: no-preference)": {
-      opacity: { default: 0, ":hover": 1, ":focus-visible": 1 },
-    },
-  },
   icon: {
-    width: "80%",
+    width: "100%",
   },
   progress: {
     transition: { default: "stroke-dashoffset 250ms linear", [media.calm]: "none" },

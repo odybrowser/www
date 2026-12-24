@@ -11,13 +11,14 @@ type FilmProps = {
 
 export function Film({ preview, onToggle }: FilmProps) {
   const { id, name, title, text } = preview;
+  const isPeek = id === "peek";
   const path = `/clips/milos/${id}`;
   const video = useRef<HTMLVideoElement>(null);
   const progress = useRef<SVGCircleElement>(null);
   const [action, setAction] = useState("Play");
 
   return (
-    <article {...stylex.props(styles.film)}>
+    <article {...stylex.props(styles.film, isPeek && styles.peek)}>
       <Recording
         {...stylex.props(styles.video)}
         ref={video}
@@ -33,13 +34,13 @@ export function Film({ preview, onToggle }: FilmProps) {
             progress.current?.setAttribute("stroke-dashoffset", String(100 - (100 * currentTime) / duration));
         }}
       />
-      <div {...stylex.props(styles.byline)}>
+      <div {...stylex.props(styles.byline, isPeek && styles.peekByline)}>
         <h2 {...stylex.props(styles.title)}>
           {`${title[0]} `}
           <i {...stylex.props(styles.emphasis)}>{title[1]}</i>
         </h2>
         <button
-          {...stylex.props(styles.control, action === "Play" && styles.idle)}
+          {...stylex.props(styles.control)}
           type="button"
           aria-label={`${action} ${name}`}
           onClick={() => video.current && onToggle(video.current)}
@@ -68,7 +69,7 @@ export function Film({ preview, onToggle }: FilmProps) {
           </svg>
         </button>
       </div>
-      <p {...stylex.props(styles.description)}>{text}</p>
+      <p {...stylex.props(styles.description, isPeek && styles.peekDescription)}>{text}</p>
     </article>
   );
 }

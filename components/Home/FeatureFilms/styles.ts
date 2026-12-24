@@ -3,12 +3,21 @@ import { media } from "@/styles/tokens.stylex";
 
 export const styles = stylex.create({
   section: {
+    position: "relative",
     display: "grid",
     gridTemplateColumns: { default: "repeat(3, minmax(0, 1fr))", [media.stacked]: "minmax(0, 1fr)" },
-    gap: { default: "2.4vw", [media.stacked]: "clamp(56px, 16vw, 100px)" },
-    padding: { default: "0 5% 6.9vw 6%", [media.stacked]: "0 6% clamp(70px, 17vw, 130px)" },
+    gap: { default: "3vw", [media.stacked]: "clamp(82px, 24vw, 166px)" },
+    paddingBlock: { default: "10vw 6vw", [media.stacked]: "clamp(56px, 15vw, 100px) clamp(48px, 13vw, 90px)" },
+    paddingInline: { default: "4vw", [media.stacked]: "max(6.5vw, 50% - 300px)" },
     alignItems: "start",
     backgroundColor: "#fffcf6",
     color: "#001b42",
+  },
+  route: {
+    position: "absolute",
+    inset: 0,
+    width: "100%",
+    height: "100%",
+    pointerEvents: "none",
   },
 });
