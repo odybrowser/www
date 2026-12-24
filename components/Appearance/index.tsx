@@ -5,7 +5,7 @@ import { createContext, type ReactNode, useContext, useEffect, useId, useState }
 import { styles } from "./styles";
 import { evening, morning, storageKey } from "./theme";
 
-const options = ["automatic", "light", "dark"] as const;
+const options = ["light", "dark", "automatic"] as const;
 type Mode = (typeof options)[number];
 const Appearance = createContext<{ mode: Mode; choose: (mode: Mode) => void } | null>(null);
 
@@ -17,11 +17,14 @@ function readMode(): Mode {
   return "automatic";
 }
 
-function apply(theme: "light" | "dark") {
+let targetTheme: "light" | "dark";
+
+function apply(theme: typeof targetTheme) {
+  targetTheme = theme;
   const root = document.documentElement;
   if (root.dataset.theme === theme) return;
   const update = () => {
-    root.dataset.theme = theme;
+    root.dataset.theme = targetTheme;
   };
   if (document.startViewTransition && !document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.startViewTransition(update);
@@ -86,24 +89,27 @@ export function AppearanceControl() {
   const appearance = useContext(Appearance);
   if (!appearance) return null;
   return (
-    <fieldset
-      aria-label="Website appearance"
-      aria-description={`Automatic uses light from ${morning} AM to ${evening - 12} PM local time.`}
-      {...stylex.props(styles.control)}
-    >
-      {options.map((value) => (
-        <label key={value} {...stylex.props(styles.option, appearance.mode === value && styles.selected)}>
-          <input
-            type="radio"
-            name={name}
-            value={value}
-            checked={appearance.mode === value}
-            onChange={() => appearance.choose(value)}
-            {...stylex.props(styles.input)}
-          />
-          {value}
-        </label>
-      ))}
-    </fieldset>
+    <div {...stylex.props(styles.row)}>
+      <span id={name}>Appearance</span>
+      <fieldset
+        aria-labelledby={name}
+        aria-description={`Auto uses light from ${morning} AM to ${evening - 12} PM local time.`}
+        {...stylex.props(styles.control)}
+      >
+        {options.map((value) => (
+          <label key={value} {...stylex.props(styles.option, appearance.mode === value && styles.selected)}>
+            <input
+              type="radio"
+              name={name}
+              value={value}
+              checked={appearance.mode === value}
+              onChange={() => appearance.choose(value)}
+              {...stylex.props(styles.input)}
+            />
+            {value === "automatic" ? "Auto" : value}
+          </label>
+        ))}
+      </fieldset>
+    </div>
   );
 }
