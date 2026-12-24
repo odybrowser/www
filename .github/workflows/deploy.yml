@@ -35,23 +35,30 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - name: Smoke test
         run: |
-          # Retries cover the certificate for a newly attached domain, which can take a few minutes.
-          get() { curl -sS --retry 10 --retry-delay 30 --retry-all-errors -o /dev/null -w '%{http_code}' "$1"; }
-          expect() { code=$(get "$2"); echo "$code $2"; [ "$code" = "$1" ]; }
-          site=https://www.odybrowser.workers.dev
+          site=https://odybrowser.com
+          # Cloudflare can briefly serve the previous deployment even on a successful request.
+          expect() {
+            for attempt in {1..12}; do
+              code=$(curl -sS --retry 3 -o page.html -w '%{http_code}' "$site$2")
+              echo "$code $site$2"
+              [ "$code" = "$1" ] && return 0
+              sleep 5
+            done
+            return 1
+          }
+          expect 404 /no-such-page/
           for page in $(cd out && find . -name index.html ! -path './_*' ! -path './404/*' | sed 's|^\.||; s|index\.html$||'); do
-            expect 200 "$site$page"
+            expect 200 "$page"
+            if [ "$page" = / ]; then
+              grep -q 'href="/features/"' page.html
+              grep -q 'href="https://github.com/odybrowser/ody/releases/download/[^"]*\.dmg"' page.html
+              grep -q 'href="https://github.com/odybrowser/ody/releases"' page.html
+            fi
           done
-          expect 404 "$site/no-such-page/"
-          curl -fsS --retry 10 --retry-delay 30 --retry-all-errors https://odybrowser.com/ -o holding.html
-          grep -q "Coming soon" holding.html
-          grep -q 'href="https://github.com/odybrowser/ody/releases/download/.*\.dmg"' holding.html
-          grep -q 'href="https://github.com/odybrowser/ody/releases/tag/.*">Release notes' holding.html
-          echo "200 https://odybrowser.com/ (holding page)"
 
           # Cloudflare can return 200 with the previous feed just after deployment.
           fetch_feed() {
-            curl -fsS --retry 10 --retry-delay 30 --retry-all-errors https://odybrowser.com/updates.xml -o updates.xml
+            curl -fsS --retry 10 --retry-delay 30 --retry-all-errors "$site/updates.xml" -o updates.xml
           }
           fetch_feed
           for attempt in {1..12}; do
@@ -62,4 +69,4 @@ jobs:
           done
           cmp updates.xml out/updates.xml
           grep -q 'enclosure url="https://github.com/odybrowser/ody/releases/download/' updates.xml
-          echo "200 https://odybrowser.com/updates.xml (update feed)"
+          echo "200 $site/updates.xml (update feed)"
