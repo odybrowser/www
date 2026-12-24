@@ -1,11 +1,37 @@
-export type Detail = { id: string; title: string; text?: string; caption?: string };
+export type Detail = { id: string; title: string; text?: string; film?: string; image?: string };
 
 /** Extra copy and existing feature anchors, keyed by the inventory's feature names. */
 export const DETAILS: Partial<Record<string, Detail>> = {
   "Recent-tab switcher": {
     id: "tab-switcher",
+    image: "/features/tab-switcher.webp",
     title: "Recent-tab switcher",
     text: "Press Control-Tab to go back to your last tab. Hold Control and tap Tab to cycle through recent tabs.",
+  },
+  "Search and switch to open tabs": {
+    id: "open-tabs",
+    title: "Find an open tab",
+    text: "Press ⌘T, type the title and choose Switch to Tab.",
+    image: "/features/command-bar.webp",
+  },
+  "Google Mail previews and Favorite unread badge": {
+    id: "gmail",
+    title: "Gmail previews",
+    text: "Hover over a Gmail Favorite to see unread mail.",
+    image: "/features/gmail.webp",
+  },
+  "Folder search": {
+    id: "folder-search",
+    title: "Search a folder",
+    text: "Hover over a collapsed folder and type a title or URL.",
+    image: "/features/folder-search.webp",
+  },
+  "Switch Spaces by gesture or keyboard": {
+    id: "switch-spaces",
+    title: "Switch Spaces",
+    text: "Swipe with two fingers on the sidebar to switch Spaces.",
+    film: "spaces",
+    image: "/hero/weekend.webp",
   },
   "Pinned tabs": {
     id: "pinned",
@@ -25,6 +51,7 @@ export const DETAILS: Partial<Record<string, Detail>> = {
   },
   "Space colors, gradients, texture and appearance": {
     id: "themes",
+    image: "/features/space-theme.webp",
     title: "Space themes",
     text: "Pick colours, a gradient and grain for each Space. The sidebar and the window take them on.",
   },
@@ -42,10 +69,11 @@ export const DETAILS: Partial<Record<string, Detail>> = {
     id: "peek",
     title: "Peek",
     text: "Shift-click a link, or follow one from a pinned tab to another site, and it opens on top. Expand it into a tab or dismiss it.",
-    caption: "Open a link over the page.",
+    film: "milos/peek",
   },
   "Little Arc / quick browsing window": {
     id: "little-ody",
+    image: "/features/little-ody.webp",
     title: "Little Ody",
     text: "Links from other apps open in a small window. Keep the page by moving it into a Space.",
   },
@@ -53,7 +81,7 @@ export const DETAILS: Partial<Record<string, Detail>> = {
     id: "split-view",
     title: "Split View",
     text: "Put pages side by side, horizontally or vertically, and pin the split like a tab.",
-    caption: "Read two pages side by side.",
+    film: "milos/split-view",
   },
   "Air Traffic Control / URL-routing rules": {
     id: "air-traffic-control",
@@ -69,10 +97,11 @@ export const DETAILS: Partial<Record<string, Detail>> = {
     id: "picture-in-picture",
     title: "Picture-in-Picture",
     text: "Keep watching a video when you switch tabs.",
-    caption: "Switch tabs. Keep watching.",
+    film: "milos/picture-in-picture",
   },
   "Sidebar audio player and media controls": {
     id: "mini-player",
+    film: "mini-player",
     title: "Sidebar mini player",
     text: "Play, pause and skip whatever’s playing from the bottom of the sidebar.",
   },

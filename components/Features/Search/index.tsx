@@ -1,22 +1,21 @@
 import * as stylex from "@stylexjs/stylex";
 import Link from "next/link";
-import { type RefObject, useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { DOCS, REPO } from "@/lib/site";
 import { styles } from "./styles";
 
 type Props = {
-  input: RefObject<HTMLInputElement | null>;
   query: string;
-  filtering: boolean;
   onChange: (value: string) => void;
 };
 
-export function Search({ input, query, filtering, onChange }: Props) {
+export function Search({ query, onChange }: Props) {
+  const input = useRef<HTMLInputElement>(null);
+  const filtering = !!query.trim();
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
-      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey || document.querySelector("dialog[open]"))
-        return;
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
+      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.target instanceof HTMLInputElement) return;
       event.preventDefault();
       window.scrollTo({ top: 0, behavior: "instant" });
       input.current?.focus();
@@ -24,7 +23,7 @@ export function Search({ input, query, filtering, onChange }: Props) {
     }
     document.addEventListener("keydown", shortcut);
     return () => document.removeEventListener("keydown", shortcut);
-  }, [input]);
+  }, []);
 
   return (
     <header {...stylex.props(styles.header, filtering && styles.filtered)}>

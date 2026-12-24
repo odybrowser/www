@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { getClip } from "@/lib/clips";
 import type { Row } from "@/lib/inventory";
-import { Demo, Demos } from "./Demo";
+import { Demo, Demos } from "../Demo";
 import { styles as s } from "./styles";
 
 const gestures = [
@@ -25,7 +25,7 @@ function Keys({ keys }: { keys: string }) {
 
 function Hero({ switcher }: { switcher: boolean }) {
   return (
-    <section {...stylex.props(s.hero, !switcher && s.fallback)}>
+    <section id="tab-switcher" {...stylex.props(s.hero, !switcher && s.fallback)}>
       <div {...stylex.props(s.sky)} />
       {switcher ? (
         <>
@@ -99,7 +99,7 @@ export function Guide({ rows }: { rows: Row[] }) {
           <h2 {...stylex.props(s.heading)}>
             Still looking <i {...stylex.props(s.blue)}>for that tab?</i>
           </h2>
-          <div {...stylex.props(s.grid, s.recovery)}>
+          <div id="command-bar" {...stylex.props(s.grid, s.recovery)}>
             <Picture
               name="command-bar"
               alt="Searching for ferry in the command bar offers Switch to Tab for Ferry times."
@@ -149,7 +149,7 @@ export function Guide({ rows }: { rows: Row[] }) {
             Take a <i {...stylex.props(s.blue)}>quick look.</i>
           </h2>
           <div {...stylex.props(s.grid, s.quick)}>
-            <article {...stylex.props(s.wide)}>
+            <article id="little-ody" {...stylex.props(s.wide)}>
               <Picture
                 name="little-ody"
                 alt="A page about Klima in a small window, with an option to open it in Weekend."
@@ -181,7 +181,7 @@ export function Guide({ rows }: { rows: Row[] }) {
               <h3 {...stylex.props(s.name, s.below)}>Picture-in-Picture</h3>
               <p {...stylex.props(s.text)}>Watch a floating video while you browse.</p>
             </article>
-            <article {...stylex.props(s.player)}>
+            <article id="mini-player" {...stylex.props(s.player)}>
               <Film name="mini-player" label="Mini player" style={s.mini} />
               <div>
                 <h3 {...stylex.props(s.name, s.below, s.playerTitle)}>Mini player</h3>
@@ -197,11 +197,11 @@ export function Guide({ rows }: { rows: Row[] }) {
             Make a Space <i {...stylex.props(s.blue)}>yours.</i>
           </h2>
           <div {...stylex.props(s.grid, s.spaces)}>
-            <article>
+            <article id="themes">
               <Picture name="space-theme" alt="Choosing the colors for the Weekend Space." style={s.theme} />
               <h3 {...stylex.props(s.name, s.below)}>Pick a theme</h3>
             </article>
-            <article>
+            <article id="spaces">
               <Film name="spaces" label="Switch Spaces" poster="/hero/weekend.webp" style={s.weekend} />
               <h3 {...stylex.props(s.name, s.below)}>Switch Spaces</h3>
             </article>

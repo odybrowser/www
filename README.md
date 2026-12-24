@@ -15,12 +15,12 @@ pnpm check      # Biome and TypeScript
 ## Pages
 
 - `/` shows the hero, Spaces, three feature previews and the Ody Basics link shortcuts.
-- `/features/` shows the recent-tab switcher and grouped inline demos above a searchable directory of every feature.
+- `/features/` shows the recent-tab switcher and grouped inline demos. Search finds cards across the full inventory.
 
 ## Where the content comes from
 
 - **Preview descriptions and anchors** are keyed by inventory feature name in `lib/features.ts`.
-- **The full list and its counts** are read at build time from
+- **The feature inventory** is read at build time from
   [`docs/features/README.md`](https://github.com/odybrowser/ody/blob/main/docs/features/README.md)
   in the `ody` repository. To build offline, point `ODY_INVENTORY` at a local copy of that file.
 - **The download** is the `.dmg` of the latest release of the `ody` repository, read at build time.
@@ -75,7 +75,7 @@ Reduced motion disables hover playback, enlargement and the pulse.
 The Features page pairs illustrations in `public/features/` with inline Ody recordings.
 Hover to play, or tap or use the keyboard to start and stop a demo. Reduced motion disables hover playback.
 The guide checks its examples against supported inventory rows before showing each section.
-The directory uses recordings from `public/clips/`, drawings from `components/Features/Postcard/Scenes/`,
+Search cards use the same inline player, stills, drawings from `components/Features/Results/Scenes/`
 and support notes from the inventory. Keep the keys in `lib/features.ts` in sync when inventory rows are renamed.
 
 Recordings must be made in Ody. Arc's own footage is not used here.

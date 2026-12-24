@@ -1,10 +1,8 @@
 import type { ClipAsset } from "@/lib/clips";
 import type { Detail } from "@/lib/features";
-import type { Row, Status } from "@/lib/inventory";
+import type { Row } from "@/lib/inventory";
 
 export type Entry = Row & { detail?: Detail; clip?: ClipAsset | null };
-
-export const statuses: Record<Status, string> = { ok: "Works", part: "In part", none: "Not yet" };
 
 const categories: Record<string, string> = {
   "Sidebar, tabs and folders": "Sidebar & tabs",
@@ -13,13 +11,14 @@ const categories: Record<string, string> = {
   "Little Arc: quick windows": "Little Ody",
 };
 
-export const category = (name: string) => categories[name] ?? name.split(":")[0];
+const category = (name: string) => categories[name] ?? name.split(":")[0];
 
 const normalize = (value: string) =>
   value
     .toLowerCase()
     .replace(/⌃|\bctrl\b/g, " control ")
     .replace(/⇥/g, " tab ")
+    .replace(/(?:⌘|\bcmd\b|\bcommand\b)\s*[-+]?\s*t\b/g, " open tabs ")
     .replace(/\bgmail\b/g, "google mail")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .replace(/\b(?:control tab|(?:i )?lost (?:a |my )?tab)\b/g, "recent tab")
@@ -31,26 +30,27 @@ const normalize = (value: string) =>
     .replace(/\bsplitscreen\b|\bsplit screen\b/g, "split view")
     .trim();
 
-export function search(entries: Entry[], query: string, section: string, status: string) {
+export function search(entries: Entry[], query: string) {
   const term = normalize(query);
+  if (!term) return [];
   const words = term.split(" ");
-  const matches = entries.filter((entry) => {
-    if (section && section !== entry.section) return false;
-    if (status && status !== entry.status) return false;
+  const matches = entries.filter(({ feature, detail, section, note, status }) => {
     const text = normalize(
-      [entry.feature, entry.detail?.title, entry.detail?.text, entry.section, category(entry.section), entry.note].join(
-        " ",
-      ),
+      [feature, detail?.title, status === "ok" ? detail?.text : "", section, category(section), note].join(" "),
     );
     return words.every((word) => text.includes(word));
   });
 
-  if (!term) return matches;
   function rank(entry: Entry) {
     const title = normalize(entry.detail?.title ?? entry.feature);
-    if (title === term) return 0;
-    if (title.includes(term)) return entry.status === "none" ? 2 : 1;
-    return 3;
+    const feature = normalize(entry.feature);
+    if (title === term || feature === term) return 0;
+    if (title.includes(term) || feature.includes(term)) {
+      if (entry.status === "none") return 4;
+      return entry.detail ? 1 : 2;
+    }
+    if (entry.status === "ok" && entry.detail) return 3;
+    return entry.status === "none" ? 6 : 5;
   }
   return matches.sort((a, b) => rank(a) - rank(b));
 }

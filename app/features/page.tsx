@@ -5,7 +5,7 @@ import { downloadUrl } from "@/lib/release";
 
 export const metadata: Metadata = {
   title: "Features",
-  description: "Which of Arc’s features work in Ody today, which work in part, and which aren’t built yet.",
+  description: "Explore Ody with inline demos and search for features, shortcuts and support details.",
 };
 
 export default async function Page() {

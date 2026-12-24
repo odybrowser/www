@@ -1,14 +1,10 @@
 import * as stylex from "@stylexjs/stylex";
-import { color } from "@/styles/tokens.stylex";
 
 export const styles = stylex.create({
   scene: {
     position: "absolute",
     inset: 0,
     overflow: "hidden",
-  },
-  paper: {
-    backgroundColor: color.paper2,
   },
   wall: (a: string, b: string, c: string) => ({
     position: "absolute",
