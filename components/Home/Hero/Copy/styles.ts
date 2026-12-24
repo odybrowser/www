@@ -34,7 +34,7 @@ export const styles = stylex.create({
     letterSpacing: "-0.023em",
     wordSpacing: "-0.028em",
     WebkitTextStrokeWidth: "0.015em",
-    color: "#00193f",
+    color: "light-dark(#00193f, #fff9ed)",
     whiteSpace: "nowrap",
   },
   web: {
@@ -46,7 +46,7 @@ export const styles = stylex.create({
     gridRow: 3,
     margin: 0,
     maxWidth: { default: "min(60vw, 28em)", [media.portrait]: "min(90vw, 21em)" },
-    color: "#09274b",
+    color: "light-dark(#09274b, #e6f2ff)",
     fontSize: {
       default: "clamp(16px, min(1.83vw, 2.9svh), 32px)",
       [short]: "clamp(13px, 3.05svh, 16px)",
@@ -57,14 +57,33 @@ export const styles = stylex.create({
     lineHeight: { default: 1.26, [short]: 1.15, [media.portrait]: 1.3 },
     textWrap: "balance",
   },
-  action: {
+  actions: {
+    display: "flex",
+    alignItems: "center",
+    gap: 12,
     gridRow: 4,
     position: { default: "absolute", [media.portrait]: "static" },
     top: "4.2%",
     right: "4.9%",
     marginTop: { default: 0, [media.portrait]: "clamp(16px, 2.4svh, 30px)" },
+  },
+  appearance: {
+    display: { default: "grid", [media.portrait]: "none", "@media (max-width: 860px)": "none" },
+    placeItems: "center",
+    width: 44,
+    height: 44,
+    padding: 0,
+    cursor: "pointer",
+    borderRadius: "50%",
+    borderWidth: 0,
+    backgroundColor: { default: "transparent", ":hover": "light-dark(#051f4012, #ffffff21)" },
+    color: "inherit",
+  },
+  sun: { stroke: "light-dark(currentColor, transparent)" },
+  moon: { stroke: "light-dark(transparent, currentColor)" },
+  action: {
     gap: 10,
-    padding: "0 1.33em",
+    padding: { default: "0 1.33em", "@media (max-width: 355px)": "0 0.85em" },
     minHeight: "3.03em",
     fontSize: {
       default: "clamp(15px, 1.17vw, 22px)",
@@ -73,7 +92,8 @@ export const styles = stylex.create({
     },
     fontWeight: 570,
     letterSpacing: "-0.025em",
-    backgroundColor: { default: "#051f40", ":hover": "#123965" },
+    color: "light-dark(#fff, #061939)",
+    backgroundColor: { default: "light-dark(#051f40, #ffebc4)", ":hover": "light-dark(#123965, #fff6e4)" },
     boxShadow: "0 2px 5px #00203c12",
   },
 });

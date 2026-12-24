@@ -1,7 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
-import { font, media } from "@/styles/tokens.stylex";
+import { color, font, media } from "@/styles/tokens.stylex";
 
-const rule = "#b6cbe1";
 export const styles = stylex.create({
   heading: {
     display: "flex",
@@ -10,7 +9,7 @@ export const styles = stylex.create({
     gap: 12,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
-    borderBottomColor: rule,
+    borderBottomColor: color.divider,
     paddingBottom: "clamp(13px,1.2vw,19px)",
   },
   all: { flexWrap: "wrap", alignItems: "center" },
@@ -20,22 +19,27 @@ export const styles = stylex.create({
     margin: 0,
     WebkitTextStrokeWidth: "0.01em",
   },
-  total: { font: `400 0.49em/1 ${font.sans}`, color: "#51698d", verticalAlign: "0.12em", letterSpacing: "-0.03em" },
+  total: {
+    font: `400 0.49em/1 ${font.sans}`,
+    color: "light-dark(#51698d, #b5cae4)",
+    verticalAlign: "0.12em",
+    letterSpacing: "-0.03em",
+  },
   filters: { display: "flex", gap: "clamp(8px,1.55vw,24px)", width: { default: "auto", [media.compact]: "100%" } },
   select: {
     appearance: "none",
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: "#9db7d6",
+    borderColor: "light-dark(#9db7d6, #55709a)",
     font: "inherit",
     fontSize: "clamp(14px,1.32vw,20px)",
     letterSpacing: "-0.02em",
-    backgroundColor: "#ffffff59",
+    backgroundColor: "light-dark(#ffffff59, #102f56)",
     color: "inherit",
     borderRadius: 99,
     cursor: "pointer",
     backgroundImage:
-      "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9'%3E%3Cpath fill='none' stroke='%2300183e' stroke-width='1.6' d='m1 1 7 7 7-7'/%3E%3C/svg%3E\")",
+      "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9'%3E%3Cpath fill='none' style='color-scheme:light dark' stroke='light-dark(%2300183e,%23d6e6fa)' stroke-width='1.6' d='m1 1 7 7 7-7'/%3E%3C/svg%3E\")",
     backgroundRepeat: "no-repeat",
     backgroundPosition: "right 1em center",
     backgroundSize: "0.75em",
@@ -66,7 +70,7 @@ export const styles = stylex.create({
   group: { paddingTop: "clamp(20px,2vw,32px)", scrollMarginTop: 12, ":first-child": { paddingTop: 16 } },
   category: {
     display: "block",
-    color: "#43618b",
+    color: "light-dark(#43618b, #b5cae4)",
     fontSize: "clamp(12px,1.16vw,17px)",
     fontWeight: 650,
     letterSpacing: "0.16em",
@@ -75,7 +79,7 @@ export const styles = stylex.create({
     margin: "0 0 0.35em",
   },
   list: { margin: 0, padding: 0, listStyle: "none" },
-  item: { borderBottomWidth: 1, borderBottomStyle: "solid", borderBottomColor: rule },
+  item: { borderBottomWidth: 1, borderBottomStyle: "solid", borderBottomColor: color.divider },
   row: {
     display: "flex",
     justifyContent: "space-between",
@@ -90,7 +94,7 @@ export const styles = stylex.create({
     textAlign: "left",
     cursor: "pointer",
     scrollMarginTop: 20,
-    color: { default: "inherit", ":hover": "#0058bf" },
+    color: { default: "inherit", ":hover": color.link },
     borderWidth: 0,
     backgroundColor: "transparent",
     lineHeight: 1.3,
@@ -105,7 +109,7 @@ export const styles = stylex.create({
     letterSpacing: "-0.01em",
   },
   dot: { width: "0.57em", height: "0.57em", borderRadius: "50%" },
-  note: { display: "block", marginTop: 4, color: "#425e85", fontSize: "0.78em", lineHeight: 1.45 },
+  note: { display: "block", marginTop: 4, color: "light-dark(#425e85, #b5cae4)", fontSize: "0.78em", lineHeight: 1.45 },
   results: {
     display: "grid",
     gridTemplateColumns: { default: "40% minmax(0,1fr)", [media.phone]: "1fr" },
@@ -122,17 +126,21 @@ export const styles = stylex.create({
     cursor: "pointer",
     borderWidth: 0,
     backgroundColor: "transparent",
-    color: "#0059c9",
+    color: color.link,
   },
   resultFilters: {
     paddingBlock: "1.15em",
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
-    borderBottomColor: rule,
+    borderBottomColor: color.divider,
     marginBottom: "1.2em",
   },
   result: { padding: "0.75em 0", fontSize: "clamp(18px,1.94vw,29px)", fontWeight: 625, marginBlock: "0.4em" },
-  selected: { backgroundColor: "#dff2ff", borderRadius: 10, boxShadow: "0.55em 0 #dff2ff,-0.55em 0 #dff2ff" },
+  selected: {
+    backgroundColor: "light-dark(#dff2ff, #163d69)",
+    borderRadius: 10,
+    boxShadow: "0.55em 0 light-dark(#dff2ff, #163d69),-0.55em 0 light-dark(#dff2ff, #163d69)",
+  },
   preview: { position: "sticky", top: "4vw", width: "min(100%, 68svh)", justifySelf: "center" },
   inline: { margin: "6% auto 8%", width: "95%", maxWidth: 500 },
 });

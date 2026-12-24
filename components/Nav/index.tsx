@@ -1,6 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import Image from "next/image";
 import Link from "next/link";
+import { AppearanceControl } from "@/components/Appearance";
 import { DOCS, REPO } from "@/lib/site";
 import { styles } from "./styles";
 
@@ -39,6 +40,7 @@ export function Nav({ current }: { current: "home" | "features" }) {
           </button>
           <div id="home-menu" popover="auto" {...stylex.props(styles.menu)}>
             <div {...stylex.props(styles.menuLinks)}>{links}</div>
+            <AppearanceControl />
           </div>
         </>
       ) : (

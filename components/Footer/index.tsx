@@ -1,5 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import Link from "next/link";
+import { AppearanceControl } from "@/components/Appearance";
 import { DOCS, RELEASES, REPO } from "@/lib/site";
 import { styles } from "./styles";
 
@@ -43,6 +44,9 @@ export function Footer({ download, style }: { download: string; style?: stylex.S
         <a href={`${REPO}/issues`} {...link}>
           Issues
         </a>
+      </div>
+      <div {...stylex.props(styles.appearance)}>
+        <AppearanceControl />
       </div>
     </footer>
   );

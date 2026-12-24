@@ -1,10 +1,10 @@
 import * as stylex from "@stylexjs/stylex";
-import { font, media } from "@/styles/tokens.stylex";
+import { color, font, media } from "@/styles/tokens.stylex";
 
 const stacked = "@media (max-width: 900px)";
 const hover = "@media (hover: hover) and (prefers-reduced-motion: no-preference)";
-const blue = "#2455b5";
-const sky = "linear-gradient(#fffcf6, transparent 12%)";
+
+const sky = "linear-gradient(light-dark(#fffcf6, #061c39), transparent 12%)";
 
 const pulse = stylex.keyframes({
   from: { scale: 0.75 },
@@ -18,19 +18,19 @@ export const styles = stylex.create({
     paddingTop: "clamp(48px, 5vw, 94px)",
     paddingBottom: { default: "max(125px, 12.8vw)", [stacked]: "max(112px, 26vw)" },
     backgroundImage: {
-      default: `${sky}, url(/basics/coast.webp)`,
-      [stacked]: `${sky}, url(/basics/coast-mobile.webp)`,
+      default: `${sky}, var(--coast)`,
+      [stacked]: `${sky}, var(--coast-mobile)`,
     },
     backgroundSize: "100% 100%, cover",
     backgroundPosition: "center bottom",
     backgroundRepeat: "no-repeat",
-    backgroundColor: "#e8eeff",
-    color: "#001b42",
+    backgroundColor: "light-dark(#e8eeff, #061c39)",
+    color: color.navy,
     textAlign: "center",
   },
   series: {
     display: "block",
-    color: blue,
+    color: color.blue,
     fontSize: "clamp(11px, 1.04vw, 16px)",
     fontWeight: 700,
     letterSpacing: "0.22em",
@@ -46,7 +46,7 @@ export const styles = stylex.create({
     margin: "0.33em 0 0",
   },
   emphasis: {
-    color: blue,
+    color: color.blue,
   },
   grid: {
     display: "grid",
@@ -69,7 +69,7 @@ export const styles = stylex.create({
     color: "inherit",
     fontFamily: "inherit",
     cursor: "pointer",
-    outlineColor: blue,
+    outlineColor: color.blue,
     outlineOffset: 6,
     borderRadius: 10,
   },
@@ -147,6 +147,6 @@ export const styles = stylex.create({
     fontSize: { default: "clamp(14px, 1.32vw, 21px)", [stacked]: "clamp(13px, 3.55vw, 18px)" },
     fontWeight: 500,
     letterSpacing: "-0.018em",
-    color: blue,
+    color: color.blue,
   },
 });

@@ -1,13 +1,14 @@
 import * as stylex from "@stylexjs/stylex";
-import { font, media } from "@/styles/tokens.stylex";
+import { color, font, media } from "@/styles/tokens.stylex";
 
 export const styles = stylex.create({
   section: {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    backgroundImage: "linear-gradient(#fefbf4, #fff8f0 48%, #fffcf6)",
-    color: "#001b42",
+    backgroundImage:
+      "linear-gradient(light-dark(#fefbf4, #061c39), light-dark(#fff8f0, #081f40) 48%, light-dark(#fffcf6, #061c39))",
+    color: color.navy,
     paddingBottom: "max(64px, 6vw)",
   },
   browser: {
@@ -39,7 +40,7 @@ export const styles = stylex.create({
       left: 0,
       width: { default: "63%", [media.stacked]: "100%" },
       aspectRatio: "1.95",
-      backgroundImage: "url(/basics/coast.webp)",
+      backgroundImage: "var(--coast)",
       backgroundSize: "100% 100%",
       maskImage:
         "linear-gradient(to right,black 56%,transparent),linear-gradient(transparent 64%,black 83%,black 96%,transparent)",
@@ -61,7 +62,7 @@ export const styles = stylex.create({
     WebkitTextStrokeWidth: "0.008em",
     margin: 0,
   },
-  emphasis: { color: "#2455b5" },
+  emphasis: { color: color.blue },
   text: {
     fontSize: { default: "clamp(16px, 1.62vw, 28px)", [media.stacked]: 17 },
     lineHeight: 1.42,

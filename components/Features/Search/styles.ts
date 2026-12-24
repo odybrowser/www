@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { font, media } from "@/styles/tokens.stylex";
+import { color, font, media } from "@/styles/tokens.stylex";
 
 export const styles = stylex.create({
   header: {
@@ -17,7 +17,7 @@ export const styles = stylex.create({
     WebkitTextStrokeWidth: "0.009em",
     "@media (max-width: 700px)": { fontSize: "clamp(48px,14.8vw,80px)" },
   },
-  ody: { color: "#065ec8" },
+  ody: { color: color.link },
   field: {
     display: "flex",
     alignItems: "center",
@@ -26,12 +26,15 @@ export const styles = stylex.create({
     fontSize: "clamp(16px,1.45vw,22px)",
     height: "max(48px, 2.95em)",
     borderRadius: 99,
-    color: "#536b91",
-    backgroundColor: "#fffc",
+    color: "light-dark(#536b91, #b5cae4)",
+    backgroundColor: "light-dark(#fffc, #0b2548)",
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: "#9fb8db",
-    ":focus-within": { borderColor: "#0062dc", boxShadow: "0 0 0 1px #0062dc" },
+    borderColor: "light-dark(#9fb8db, #55709a)",
+    ":focus-within": {
+      borderColor: "light-dark(#0062dc, #93cfff)",
+      boxShadow: "0 0 0 1px light-dark(#0062dc, #93cfff)",
+    },
   },
   input: {
     flex: 1,
@@ -41,11 +44,11 @@ export const styles = stylex.create({
     backgroundColor: "transparent",
     borderWidth: 0,
     font: "inherit",
-    color: "#00183e",
-    caretColor: "#065ec8",
+    color: color.navy,
+    caretColor: color.link,
     letterSpacing: "-0.02em",
     outline: "none",
-    "::placeholder": { color: "#425d85", opacity: 1 },
+    "::placeholder": { color: "light-dark(#425d85, #b5cae4)", opacity: 1 },
   },
   key: {
     font: "inherit",
@@ -56,15 +59,15 @@ export const styles = stylex.create({
     borderRadius: 7,
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: "#a9c0dc",
-    backgroundColor: "#eef4fa",
+    borderColor: "light-dark(#a9c0dc, #5377a3)",
+    backgroundColor: "light-dark(#eef4fa, #213d62)",
   },
   clear: {
     width: "1.4em",
     height: "1.4em",
     borderRadius: 99,
     borderWidth: 0,
-    backgroundColor: "#e6edf4",
+    backgroundColor: "light-dark(#e6edf4, #213d62)",
     color: "inherit",
     fontSize: "1.2em",
     padding: 0,
