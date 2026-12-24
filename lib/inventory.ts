@@ -47,10 +47,3 @@ export async function inventory(): Promise<Row[]> {
   if (!rows.length) throw new Error("Feature inventory: no rows parsed");
   return rows;
 }
-
-/** The rows grouped by the inventory section they come from, in order. */
-export const groupSections = (rows: Row[]) =>
-  [...new Set(rows.map((row) => row.section))].map((name) => ({
-    name,
-    rows: rows.filter((row) => row.section === name),
-  }));

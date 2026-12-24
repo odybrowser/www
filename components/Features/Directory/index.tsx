@@ -1,171 +1,145 @@
-import * as stylex from "@stylexjs/stylex";
-import { useEffect, useState } from "react";
-import { category, type Entry, statuses } from "../entries";
-import { Postcard } from "../Postcard";
-import { dots, styles } from "./styles";
-
-type Group = { name: string; entries: Entry[] };
+import type { ReactNode } from "react";
+import { INVENTORY } from "@/lib/site";
+import type { Group } from "../catalog";
+import { Icon, Keys } from "../Icon";
+import type { SelectTopic } from "../Topics";
+import { results } from "./search";
 
 type Props = {
   groups: Group[];
-  results: Entry[];
-  section: string;
-  status: string;
-  filter: (section: string, status: string) => void;
-  filtering: boolean;
-  active?: Entry;
-  select: (entry: Entry) => void;
+  query: string;
+  topic: string;
+  filter: string;
+  searching: boolean;
+  select: SelectTopic;
+  onTopic: (topic: string) => void;
+  onFilter: (filter: string) => void;
   reset: () => void;
+  back: () => void;
+  children: ReactNode;
 };
+const count = (groups: Group[]) => groups.reduce((sum, g) => sum + g.entries.length, 0);
 
-const anchors: Record<string, string> = {
-  "Sidebar, tabs and folders": "sidebar",
-  "Air Traffic Control: link routing": "links",
-  Media: "media",
-  "Downloads and Library": "tools",
-};
-const priority = ["pinned", "favorites", "folders", "spaces", "themes", "profiles"];
-function rank(entry: Entry) {
-  const index = priority.indexOf(entry.detail?.id ?? "");
-  return index === -1 ? priority.length : index;
-}
-
-function columns(groups: Group[]) {
-  const left: Group[] = [];
-  const right: Group[] = [];
-  let difference = 0;
-  for (const group of groups) {
-    const size = group.entries.length + 1;
-    if (difference <= 0) {
-      left.push(group);
-      difference += size;
-    } else {
-      right.push(group);
-      difference -= size;
-    }
-  }
-  return [left, right];
-}
-
-export function Directory({ groups, results, section, status, filter, filtering, active, select, reset }: Props) {
-  const [inline, setInline] = useState(false);
-  useEffect(() => {
-    const narrow = matchMedia("(max-width: 820px)");
-    const update = () => setInline(narrow.matches);
-    update();
-    narrow.addEventListener("change", update);
-    return () => narrow.removeEventListener("change", update);
-  }, []);
-  const filters = (
-    <div {...stylex.props(styles.filters, filtering && styles.resultFilters)}>
-      <select
-        aria-label="Category"
-        value={section}
-        onChange={(event) => filter(event.target.value, status)}
-        {...stylex.props(styles.select, filtering && styles.simple)}
-      >
-        <option value="">All categories</option>
-        {groups.map(({ name }) => (
-          <option key={name} value={name}>
-            {category(name)}
-          </option>
-        ))}
-      </select>
-      <select
-        aria-label="Status"
-        value={status}
-        onChange={(event) => filter(section, event.target.value)}
-        {...stylex.props(styles.select, filtering && styles.simple)}
-      >
-        <option value="">All statuses</option>
-        {Object.entries(statuses).map(([key, name]) => (
-          <option key={key} value={key}>
-            {name}
-          </option>
-        ))}
-      </select>
-    </div>
-  );
-
-  function row(entry: Entry) {
-    const { feature, section, detail, status, note } = entry;
-    const current = entry === active;
-    return (
-      <li key={section + feature} {...stylex.props(styles.item)}>
-        <button
-          type="button"
-          id={!filtering && !detail?.caption ? detail?.id : undefined}
-          aria-haspopup={filtering ? undefined : "dialog"}
-          aria-pressed={filtering ? current : undefined}
-          onClick={({ currentTarget }) => {
-            select(entry);
-            if (inline && filtering) requestAnimationFrame(() => currentTarget.scrollIntoView({ block: "nearest" }));
-          }}
-          {...stylex.props(styles.row, filtering && styles.result, current && styles.selected)}
-        >
-          <span>
-            {filtering && <span {...stylex.props(styles.category)}>{category(section)}</span>}
-            {detail?.title ?? feature}
-            {note && !filtering && <span {...stylex.props(styles.note)}>{note}</span>}
-          </span>
-          <span {...stylex.props(styles.status)}>
-            <span {...stylex.props(styles.dot, dots[status])} />
-            {statuses[status]}
-          </span>
-        </button>
-        {current && inline && (
-          <div {...stylex.props(styles.inline)}>
-            <Postcard entry={entry} />
-          </div>
-        )}
-      </li>
-    );
-  }
-
+export function Directory({
+  groups,
+  query,
+  topic,
+  filter,
+  searching,
+  select,
+  onTopic,
+  onFilter,
+  reset,
+  back,
+  children,
+}: Props) {
+  const available = groups.filter((g) => g.id !== "missing");
+  const matches = results(groups, query, topic, filter);
+  const total = count(matches);
   return (
-    <section id="everything" {...stylex.props(filtering && styles.results)}>
-      <div>
-        <div {...stylex.props(!filtering && styles.heading, !filtering && styles.all)}>
-          {filtering ? (
-            <div {...stylex.props(styles.heading)}>
-              <h2 aria-live="polite" {...stylex.props(styles.title, styles.count)}>
-                {results.length} {results.length === 1 ? "result" : "results"}
-              </h2>
-              <button type="button" {...stylex.props(styles.reset)} onClick={reset}>
-                {section || status ? "Clear all" : "Clear search"}
-              </button>
-            </div>
-          ) : (
-            <h2 {...stylex.props(styles.title)}>
-              All features <span {...stylex.props(styles.total)}>({results.length})</span>
+    <section className="directory" id="index" tabIndex={-1} aria-label="Feature index">
+      {!searching && (
+        <>
+          <div className="idxlead">
+            <h2 className="headline">
+              All <i>features.</i>
             </h2>
-          )}
-          {filters}
-        </div>
-        {!filtering ? (
-          <div {...stylex.props(styles.columns)}>
-            {columns(groups).map((column, i) => (
-              <div key={i}>
-                {column.map(({ name, entries }) => (
-                  <section key={name} id={anchors[name]} {...stylex.props(styles.group)}>
-                    <h3 {...stylex.props(styles.category)}>{category(name)}</h3>
-                    <ul {...stylex.props(styles.list)}>{entries.toSorted((a, b) => rank(a) - rank(b)).map(row)}</ul>
-                  </section>
-                ))}
-              </div>
+            <p>Explore {count(available)} actions and settings in Ody for Mac. Shortcuts use the default keys.</p>
+          </div>
+          <div className="jump">
+            {available.map((g) => (
+              <a
+                key={g.id}
+                href={`#group-${g.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  select(g.id, e.currentTarget);
+                }}
+              >
+                <Icon name={g.icon} />
+                <b>{g.title}</b>
+                <small>{g.entries.length}</small>
+              </a>
             ))}
           </div>
-        ) : results.length ? (
-          <ul {...stylex.props(styles.list)}>{results.map(row)}</ul>
-        ) : (
-          <p>No matching features. Try a different search or clear the filters.</p>
-        )}
+        </>
+      )}
+      <div className="dock" id="browse" tabIndex={-1}>
+        <div className="filterbar">
+          {!searching && children}
+          <select aria-label="Choose a topic" className="group" value={topic} onChange={(e) => onTopic(e.target.value)}>
+            <option value="">All topics</option>
+            {available.map((g) => (
+              <option key={g.id} value={g.id}>
+                {g.title}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="Choose feature type"
+            className="kind"
+            value={filter}
+            onChange={(e) => onFilter(e.target.value)}
+          >
+            <option value="">All entries</option>
+            <option value="keys">With shortcuts</option>
+            <option value="part">With limits</option>
+            <option value="none">Not confirmed</option>
+          </select>
+          <button type="button" className={searching ? "backguide" : "backtop"} onClick={back}>
+            {searching ? "Back to guide" : topic ? "Go back ↑" : "Back to top ↑"}
+          </button>
+        </div>
+        <div className="info">
+          <span role="status">
+            {total} {total === 1 ? "entry" : "entries"}
+          </span>
+          {(query || topic || filter) && (
+            <button type="button" className="clear" onClick={reset}>
+              Clear filters
+            </button>
+          )}
+        </div>
       </div>
-      {active && !inline && (
-        <div {...stylex.props(styles.preview)} aria-live="polite">
-          <Postcard key={active.feature} entry={active} />
+      {!total && (
+        <div className="norows">
+          <h2>Try a different search.</h2>
+          <p>Try “lost tab”, “import”, “side by side” or “screen share”.</p>
         </div>
       )}
+      {matches.map((g) => (
+        <section key={g.id} id={`group-${g.id}`} className="collection">
+          <div className="listtitle">
+            <h2>{g.title}</h2>
+            <small>{g.entries.length}</small>
+          </div>
+          <div className="records">
+            {g.entries.map((entry) => (
+              <article key={entry.title} className="rec">
+                <div className="cap">
+                  <h3>{entry.title}</h3>
+                  {entry.keys && <Keys value={entry.keys} />}
+                </div>
+                <p>{entry.description}</p>
+                {entry.status === "part" && entry.note && entry.description !== entry.note && (
+                  <details>
+                    <summary>Scope and verification</summary>
+                    <p>{entry.note}</p>
+                  </details>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+      <div className="limitations">
+        <h3>Looking for something else?</h3>
+        <p>
+          Ody doesn’t offer cross-device sidebar sync, hosted folder sharing or AI link summaries. Search also shows
+          features the inventory hasn’t confirmed.
+        </p>
+        <a href={INVENTORY}>View the full inventory on GitHub ↗</a>
+      </div>
     </section>
   );
 }
