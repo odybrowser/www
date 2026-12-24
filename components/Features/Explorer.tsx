@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Logo, LogoLink } from "@/components/Logo";
 import type { ClipAsset } from "@/lib/clips";
 import { DOCS, REPO } from "@/lib/site";
 import { Guide } from "./Guide";
@@ -36,10 +36,7 @@ export function Explorer({ clips, download }: { clips: Record<string, ClipAsset>
   return (
     <div className={searching ? "site query" : "site"}>
       <nav id="top" aria-label="Main">
-        <Link href="/" className="logo">
-          <img src="/icon.png" width="32" height="32" alt="" />
-          Ody
-        </Link>
+        <LogoLink />
         <div className="links">
           <b aria-current="page">Features</b>
           <a href={DOCS}>Docs ↗</a>
@@ -59,8 +56,7 @@ export function Explorer({ clips, download }: { clips: Record<string, ClipAsset>
           <img loading="lazy" src="/features/evening.webp" alt="" />
           <div>
             <div className="logo">
-              <img src="/icon.png" alt="" width="32" height="32" />
-              Ody
+              <Logo />
             </div>
             <h2 className="headline">
               Ready to <i>set sail?</i>
