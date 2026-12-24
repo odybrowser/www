@@ -45,7 +45,8 @@ pnpm check      # Biome and TypeScript
 - A push to `main` builds the site and runs `wrangler deploy`.
 - A pull request from a branch of this repository gets a preview, linked in a comment and removed when it closes.
 - Both need the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
-- After a deploy, a smoke test requests every page on workers.dev, a missing page for the 404, and the domain.
+- After a deploy, a smoke test checks every page on `odybrowser.com`, the download and release notes links,
+  the 404 response and the update feed.
 
 ## Domains
 
@@ -53,11 +54,7 @@ pnpm check      # Biome and TypeScript
   Cloudflare makes its DNS record and certificate.
 - `www.odybrowser.com` is a proxied `AAAA 100::` record with a Single Redirect rule to `https://odybrowser.com`,
   both set in the Cloudflare dashboard, not here.
-- Until launch, `odybrowser.com` shows a holding page with the latest Mac download and release notes.
-  `worker/index.ts` serves the static HTML built from `app/coming-soon/`.
-  The site itself is at https://www.odybrowser.workers.dev.
-- To launch: delete `worker/index.ts` and `app/coming-soon/`, remove `main`, `assets.binding` and `assets.run_worker_first` from
-  `wrangler.jsonc`, and change the smoke test to check pages on `odybrowser.com`.
+- Cloudflare serves the static files in `out/` on both `odybrowser.com` and `www.odybrowser.workers.dev`.
 
 ## Feature visuals
 
