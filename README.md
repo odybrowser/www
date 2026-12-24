@@ -15,11 +15,11 @@ pnpm check      # Biome and TypeScript
 ## Pages
 
 - `/` shows the hero, Spaces, three feature previews and the Ody Basics link shortcuts.
-- `/features/` shows three postcard demos above a searchable directory of every feature.
+- `/features/` opens with common tasks and inline demos, followed by a searchable feature directory.
 
 ## Where the content comes from
 
-- **Preview descriptions and anchors** are keyed by inventory feature name in `lib/features.ts`.
+- **Homepage films** use the preview list in `lib/features.ts`.
 - **The full list and its counts** are read at build time from
   [`docs/features/README.md`](https://github.com/odybrowser/ody/blob/main/docs/features/README.md)
   in the `ody` repository. To build offline, point `ODY_INVENTORY` at a local copy of that file.
@@ -72,9 +72,14 @@ Hover to play one demo once. The marker fades out during playback and pulses onc
 Moving the pointer away restores the result. Tap or use the keyboard to play or stop a demo.
 Reduced motion disables hover playback, enlargement and the pulse.
 
-The Features page reuses the three Milos films. Hover to play or select a postcard to open the larger player.
-The directory uses recordings from `public/clips/`, drawings from `components/Features/Postcard/Scenes/`,
-and support notes from the inventory. Keep the keys in `lib/features.ts` in sync when inventory rows are renamed.
+The Features guide mixes silent inline demos with stills in `public/features/` and short text examples.
+Hover to play, or use a tap or the keyboard. Reduced motion disables hover playback.
+The import clip is an excerpt from the Milos import recording.
+
+The directory maps actions in `components/Features/catalog.ts` to inventory rows by feature name.
+Several actions can describe different ways to use one feature, so totals count actions and settings.
+A partial row carries the inventory's scope note. Unconfirmed features appear separately in search and
+the Not confirmed filter. New supported rows appear under More in Ody until assigned to a topic.
 
 Recordings must be made in Ody. Arc's own footage is not used here.
 

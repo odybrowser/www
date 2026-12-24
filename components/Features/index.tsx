@@ -1,28 +1,33 @@
-import * as stylex from "@stylexjs/stylex";
 import { Footer } from "@/components/Footer";
-import { Nav } from "@/components/Nav";
-import { getClip } from "@/lib/clips";
-import { DETAILS, PREVIEWS } from "@/lib/features";
-import { groupSections, type Row } from "@/lib/inventory";
+import { type ClipAsset, getClip } from "@/lib/clips";
+import type { Row } from "@/lib/inventory";
+import { catalog } from "./catalog";
 import { Explorer } from "./Explorer";
-import { styles } from "./styles";
+import "./guide.css";
 
-function entry(row: Row) {
-  const detail = DETAILS[row.feature];
-  if (!detail) return row;
-  const clip = row.status === "ok" ? getClip(detail.caption ? `milos/${detail.id}` : detail.id) : null;
-  return { ...row, detail, clip };
-}
+const films = [
+  "basics/shift",
+  "basics/option",
+  "basics/command",
+  "basics/click",
+  "milos/split-view",
+  "milos/picture-in-picture",
+  "mini-player",
+  "import",
+];
 
 export function Features({ rows, download }: { rows: Row[]; download: string }) {
-  const groups = groupSections(rows).map(({ name, rows }) => ({ name, entries: rows.map(entry) }));
+  const clips: Record<string, ClipAsset> = {};
+  for (const id of films) {
+    const clip = getClip(id);
+    if (clip) clips[id] = clip;
+  }
   return (
-    <main {...stylex.props(styles.page)}>
-      <div {...stylex.props(styles.wrap)}>
-        <Nav current="features" />
-        <Explorer groups={groups} demos={PREVIEWS.map(({ id }) => id)} />
-        <Footer download={download} style={styles.footer} />
+    <main className="feature-page">
+      <div className="feature-guide">
+        <Explorer groups={catalog(rows)} clips={clips} download={download} />
       </div>
+      <Footer download={download} />
     </main>
   );
 }

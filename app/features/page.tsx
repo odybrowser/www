@@ -5,7 +5,8 @@ import { downloadUrl } from "@/lib/release";
 
 export const metadata: Metadata = {
   title: "Features",
-  description: "Which of Arc’s features work in Ody today, which work in part, and which aren’t built yet.",
+  description:
+    "See how to find lost tabs, preview links, organize Spaces and more. Explore the full guide to Ody for Mac.",
 };
 
 export default async function Page() {
