@@ -18,7 +18,7 @@ export function Spaces() {
           width={2040}
           height={1226}
           fetchPriority="high"
-          alt="Ody’s Weekend Space with four Favorites, pinned trip notes and a guide to Milos."
+          alt="Ody’s Weekend Space with four Favorites, pinned trip notes and The slow train to Fuji open in Swell."
         />
       </picture>
       <div {...stylex.props(styles.showcase)}>

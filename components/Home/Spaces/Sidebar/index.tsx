@@ -34,7 +34,7 @@ export const spaces: { name: string; icon: Row[0]; pins: Row[]; tabs: Row[] }[] 
       ["book", "Trip notes"],
     ],
     tabs: [
-      ["waves", "A weekend in Milos"],
+      ["waves", "The slow train to Fuji"],
       ["beach", "Hidden beaches"],
     ],
   },
