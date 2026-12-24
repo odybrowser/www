@@ -1,12 +1,12 @@
 import * as stylex from "@stylexjs/stylex";
-import { media } from "@/styles/tokens.stylex";
+import { color, media } from "@/styles/tokens.stylex";
 
 export const styles = stylex.create({
   page: {
     isolation: "isolate",
     overflowX: "clip",
-    backgroundColor: "#fdfaf6",
-    color: "#00183e",
+    backgroundColor: "light-dark(#fdfaf6, #061c39)",
+    color: color.navy,
     minHeight: "100svh",
     paddingBottom: 60,
   },
@@ -21,11 +21,13 @@ export const styles = stylex.create({
     inset: "0 0 auto",
     height: { default: "clamp(520px, 49vw, 760px)", [media.compact]: "calc(270px + 96vw)" },
     zIndex: -1,
-    backgroundImage: "linear-gradient(#fdfaf6 4%, #eaf7fe 16%, #cceeff 33%, #b0e4ff 70%, #caedff 87%, #fdfaf6)",
+    backgroundImage:
+      "linear-gradient(light-dark(#fdfaf6, #061c39) 4%, light-dark(#eaf7fe, #092348) 16%, light-dark(#cceeff, #0a2f60) 33%, light-dark(#b0e4ff, #10447b) 70%, light-dark(#caedff, #0b2c58) 87%, light-dark(#fdfaf6, #061c39))",
   },
   searchSky: {
     height: "max(100svh, min(80vw, 1220px))",
-    backgroundImage: "radial-gradient(ellipse 69% 63% at 89% 48%, #a2ddff 0%, #cbeeff 52%, transparent 100%)",
+    backgroundImage:
+      "radial-gradient(ellipse 69% 63% at 89% 48%, light-dark(#a2ddff, #113966) 0%, light-dark(#cbeeff, #0a2d59) 52%, transparent 100%)",
   },
   gallery: {
     display: "grid",
@@ -36,7 +38,7 @@ export const styles = stylex.create({
   source: {
     display: "inline-block",
     marginTop: 40,
-    color: "#235891",
+    color: color.link,
     textDecoration: { default: "none", ":hover": "underline" },
   },
   footer: { paddingInline: 0 },

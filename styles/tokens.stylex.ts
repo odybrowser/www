@@ -1,9 +1,13 @@
 import * as stylex from "@stylexjs/stylex";
 
 export const color = stylex.defineVars({
-  ink: "#16161d",
-  ink2: "#5f5d6b",
-  paper: "#faf9f6",
+  ink: "light-dark(#16161d, #fff9ed)",
+  ink2: "light-dark(#5f5d6b, #b5cae4)",
+  paper: "light-dark(#faf9f6, #061c39)",
+  navy: "light-dark(#001b42, #fff9ed)",
+  blue: "light-dark(#2455b5, #93cfff)",
+  link: "light-dark(#065ec8, #93cfff)",
+  divider: "light-dark(#b7cce4, #324e72)",
   paper2: "#ece8de",
   rule: "#e1ddd2",
   ok: "#2f7d52",

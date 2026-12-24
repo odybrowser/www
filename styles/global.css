@@ -8,10 +8,32 @@
     text-decoration: none;
   }
   :focus-visible {
-    outline: 2px solid #16161d;
+    outline: 2px solid light-dark(#16161d, #a9d9ff);
     outline-offset: 3px;
   }
 }
 
 /* The StyleX compiler writes every component's rules here. */
 @stylex;
+
+:root {
+  color-scheme: light;
+  --milos: url(/hero/milos.webp);
+  --milos-portrait: url(/hero/milos-portrait.webp);
+  --coast: url(/basics/coast.webp);
+  --coast-mobile: url(/basics/coast-mobile.webp);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --milos: url(/hero/milos-night.webp);
+  --milos-portrait: url(/hero/milos-portrait-night.webp);
+  --coast: url(/basics/coast-night.webp);
+  --coast-mobile: url(/basics/coast-mobile-night.webp);
+  --stars: var(--milos-portrait);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 450ms;
+}

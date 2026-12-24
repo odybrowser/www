@@ -2,6 +2,8 @@ import * as stylex from "@stylexjs/stylex";
 import type { Metadata } from "next";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
 import type { ReactNode } from "react";
+import { AppearanceProvider } from "@/components/Appearance";
+import { initialTheme } from "@/components/Appearance/theme";
 import { SITE } from "@/lib/site";
 import "@/styles/global.css";
 import { styles } from "./styles";
@@ -26,9 +28,16 @@ const fit = `for(const e of document.querySelectorAll("[data-w]"))e.style.setPro
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${stylex.props(styles.html).className}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${serif.variable} ${sans.variable} ${stylex.props(styles.html).className}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initialTheme }} />
+      </head>
       <body {...stylex.props(styles.body)}>
-        {children}
+        <AppearanceProvider>{children}</AppearanceProvider>
         <script dangerouslySetInnerHTML={{ __html: fit }} />
       </body>
     </html>

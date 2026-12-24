@@ -43,6 +43,8 @@ export const styles = stylex.create({
     position: "relative",
     zIndex: 1,
     backgroundColor: "#fffcf7",
+    colorScheme: "light",
+    color: "#00183e",
     padding: "3cqw",
     borderRadius: "max(12px,2.6cqw)",
     boxShadow: "0 3px 8px #19437017, 0 12px 27px #00588536, inset 0 1px 2px #fff",

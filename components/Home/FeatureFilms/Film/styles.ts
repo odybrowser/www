@@ -42,7 +42,7 @@ export const styles = stylex.create({
     WebkitTextStrokeWidth: "0.008em",
   },
   emphasis: {
-    color: "#0956a5",
+    color: "light-dark(#0956a5, #93cfff)",
   },
   description: {
     marginBlock: { default: "0.65em 1.25em", [media.stacked]: "0.65em 1em" },
@@ -59,16 +59,16 @@ export const styles = stylex.create({
   control: {
     display: "grid",
     placeItems: "center",
-    color: "white",
+    color: "light-dark(white, #092142)",
     flexShrink: 0,
     width: { default: "max(44px, 3.65vw)", [media.stacked]: 44 },
     aspectRatio: "1",
     borderWidth: 0,
     padding: 0,
     borderRadius: "50%",
-    backgroundColor: { default: "#095bb6", ":hover": "#003f91" },
+    backgroundColor: { default: "light-dark(#095bb6, #abdafa)", ":hover": "light-dark(#003f91, #d2edff)" },
     cursor: "pointer",
-    outlineColor: "#0956a5",
+    outlineColor: "light-dark(#0956a5, #93cfff)",
     transition: { default: "background-color 180ms", [media.calm]: "none" },
     "::after": {
       content: '""',

@@ -10,6 +10,10 @@ export const styles = stylex.create({
     font: `13px / 1.9 ${font.mono}`,
     color: color.ink2,
   },
+  appearance: {
+    gridColumn: "1 / -1",
+    justifySelf: { default: "end", "@media (max-width: 700px)": "center" },
+  },
   logo: {
     display: "block",
     font: `400 30px / 1 ${font.serif}`,

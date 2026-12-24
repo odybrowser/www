@@ -42,19 +42,27 @@ function measure(section: HTMLElement) {
 
 function Coast() {
   return (
-    <g fill="#84c8ec">
+    <g fill="light-dark(#84c8ec, #315982)">
       <path d="M0 0 12 4 19 4 23 7 32 9 40 14 54 15 64 21 81 24 94 28 69 29 60 32 48 32 35 36 27 36 21 40 12 40 0 45Z" />
-      <path fill="#56b4de" d="M0 28 17 25 33 29 50 29 33 34 19 34 11 39 0 39Z" />
-      <path fill="#fffdf5" d="M0 14h9v5h2v-2h7v6h3v-4q3-6 6 0v4h4v-2h8v5h5v-2h5v4h-13v-2h-15v2H10v-4H0Z" />
-      <path fill="#3687c0" d="M4 19h2v3H4zm9 2h2v4h-2zm10 1h2v4h-2zm10 1h2v2h-2z" />
-      <path stroke="#84c8ec" fill="none" d="M4 47h8m4-4h11m16-7h16m6-4h9" />
+      <path fill="light-dark(#56b4de, #163a6e)" d="M0 28 17 25 33 29 50 29 33 34 19 34 11 39 0 39Z" />
+      <path
+        fill="light-dark(#fffdf5, #b1c9e5)"
+        d="M0 14h9v5h2v-2h7v6h3v-4q3-6 6 0v4h4v-2h8v5h5v-2h5v4h-13v-2h-15v2H10v-4H0Z"
+      />
+      <path fill="light-dark(#3687c0, #ffca71)" d="M4 19h2v3H4zm9 2h2v4h-2zm10 1h2v4h-2zm10 1h2v2h-2z" />
+      <path stroke="light-dark(#84c8ec, #315982)" fill="none" d="M4 47h8m4-4h11m16-7h16m6-4h9" />
     </g>
   );
 }
 
 function Waves() {
   return (
-    <path d="M0 0q5-3 10 0t10 0m6-3q5-3 10 0t10 0M11 6q5-3 10 0t10 0" fill="none" stroke="#3687c0" strokeWidth="1.2" />
+    <path
+      d="M0 0q5-3 10 0t10 0m6-3q5-3 10 0t10 0M11 6q5-3 10 0t10 0"
+      fill="none"
+      stroke="light-dark(#3687c0, #ffca71)"
+      strokeWidth="1.2"
+    />
   );
 }
 
@@ -110,18 +118,33 @@ export function SailingRoute() {
   return (
     <svg ref={canvas} aria-hidden="true" {...stylex.props(styles.route)}>
       {layout && <Scenery {...layout} />}
-      <path ref={route} d={layout?.path} stroke="#095bb6" strokeWidth="1.5" strokeDasharray="6 6" fill="none" />
+      <path
+        ref={route}
+        d={layout?.path}
+        stroke="light-dark(#095bb6, #96d0ff)"
+        strokeWidth="1.5"
+        strokeDasharray="6 6"
+        fill="none"
+      />
       {layout?.dots.map(({ x, y }) => (
-        <circle key={`${y}:${x}`} cx={x} cy={y} r="3.8" stroke="#fffcf6" strokeWidth="1.5" fill="#ff6237" />
+        <circle
+          key={`${y}:${x}`}
+          cx={x}
+          cy={y}
+          r="3.8"
+          stroke="light-dark(#fffcf6, #061c39)"
+          strokeWidth="1.5"
+          fill="light-dark(#ff6237, #ffab57)"
+        />
       ))}
       <g ref={boat} transform="scale(0)">
-        <path d="M-25 0H26L16 7H-15Z" fill="#043769" />
+        <path d="M-25 0H26L16 7H-15Z" fill="light-dark(#043769, #598ac3)" />
         <path d="M-22 -3 6 -68 5 -3Z" fill="#f9e7c6" />
         <path d="M-22 -3 6 -68 -16 -3Z" fill="#fff5df" />
         <path d="M-15 -4 6 -66 -11 -4Z" fill="#ef6829" />
         <path d="M7 -49 20 -3 7 -5Z" fill="#ffecca" />
         <path d="m7 -17 10 3 2 7-12-3Z" fill="#f47d23" />
-        <path d="M-18 13q6-3 12 0t12 0t12 0" stroke="#338dc5" strokeWidth="1.5" fill="none" />
+        <path d="M-18 13q6-3 12 0t12 0t12 0" stroke="light-dark(#338dc5, #92d3ff)" strokeWidth="1.5" fill="none" />
       </g>
     </svg>
   );
@@ -138,13 +161,16 @@ function Scenery({ width, height, unit, stacked, dots }: ReturnType<typeof measu
       <g transform={`translate(${w} ${h - (stacked ? 49 : 92)}) scale(${stacked ? "-1 1" : "-1.8 1.8"})`}>
         <Coast />
       </g>
-      <g transform={`translate(${w - (stacked ? 95 : 160)} 22)`} fill="#094a8c">
+      <g transform={`translate(${w - (stacked ? 95 : 160)} 22)`} fill="light-dark(#094a8c, #85b7e3)">
         <path d="M0 4Q7 3 13 7Q17 3 27 4Q17 5 13 10Q8 5 0 4M36 -6Q43 -7 47 -3Q52 -7 60 -6Q51 -5 47 0Q43 -5 36 -6" />
       </g>
       {stacked && (
         <g transform={`translate(${w - 65} ${dots[1].y / unit - 22})`}>
-          <path fill="#92cfee" d="M0 16 10 10 14 5 22 3 29-4 42-7 50-6 65-16V16H46L49 8 46 4 39 3 32 7 25 16Z" />
-          <path fill="#69b7e3" d="M27 16 32 7 39 3 45 4 37 8 34 16Zm27 0 7-10 4-2v12Z" />
+          <path
+            fill="light-dark(#92cfee, #37648c)"
+            d="M0 16 10 10 14 5 22 3 29-4 42-7 50-6 65-16V16H46L49 8 46 4 39 3 32 7 25 16Z"
+          />
+          <path fill="light-dark(#69b7e3, #244d7d)" d="M27 16 32 7 39 3 45 4 37 8 34 16Zm27 0 7-10 4-2v12Z" />
         </g>
       )}
       <g transform={`translate(${stacked ? w / 2 - 160 : w * 0.21} ${stacked ? dots[1].y / unit - 38 : h - 98})`}>

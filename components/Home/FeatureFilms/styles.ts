@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { media } from "@/styles/tokens.stylex";
+import { color, media } from "@/styles/tokens.stylex";
 
 export const styles = stylex.create({
   section: {
@@ -10,8 +10,8 @@ export const styles = stylex.create({
     paddingBlock: { default: "10vw 6vw", [media.stacked]: "clamp(56px, 15vw, 100px) clamp(48px, 13vw, 90px)" },
     paddingInline: { default: "4vw", [media.stacked]: "max(6.5vw, 50% - 300px)" },
     alignItems: "start",
-    backgroundColor: "#fffcf6",
-    color: "#001b42",
+    backgroundColor: "light-dark(#fffcf6, #061c39)",
+    color: color.navy,
   },
   route: {
     position: "absolute",
