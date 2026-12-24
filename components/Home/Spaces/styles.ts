@@ -11,18 +11,6 @@ export const styles = stylex.create({
     color: color.navy,
     paddingBottom: "max(64px, 6vw)",
   },
-  browser: {
-    width: { default: "68vw", [media.portrait]: "min(90vw, 658px)" },
-    position: "relative",
-    marginTop: { default: "calc(-0.6 * var(--hero-height))", [media.portrait]: "calc(-0.12 * var(--hero-height))" },
-  },
-  window: {
-    display: "block",
-    width: "100%",
-    height: "auto",
-    borderRadius: "1.05% / 1.75%",
-    boxShadow: "0 6px 20px #00234212, 0 22px 44px #09367626",
-  },
   showcase: {
     position: "relative",
     display: "flex",
