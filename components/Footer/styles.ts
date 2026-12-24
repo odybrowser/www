@@ -12,7 +12,7 @@ export const styles = stylex.create({
   },
   appearance: {
     gridColumn: "1 / -1",
-    justifySelf: { default: "end", "@media (max-width: 700px)": "center" },
+    justifySelf: { default: "end", "@media (max-width: 700px)": "start" },
   },
   logo: {
     display: "block",

@@ -21,6 +21,7 @@ export const styles = stylex.create({
     margin: 0,
     borderRadius: "max(12px, 2.2cqw)",
     borderWidth: 0,
+    colorScheme: "light",
     color: "#505969",
     backgroundColor: "#fffaf5",
     boxShadow: "0 0.5cqw 1.5cqw #34262617,0 2cqw 3.8cqw -0.7cqw #432a2536",
