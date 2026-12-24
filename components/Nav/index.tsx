@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
-import Image from "next/image";
 import Link from "next/link";
 import { AppearanceControl } from "@/components/Appearance";
+import { LogoLink } from "@/components/Logo";
 import { DOCS, REPO } from "@/lib/site";
 import { styles } from "./styles";
 
@@ -26,10 +26,7 @@ export function Nav({ current }: { current: "home" | "features" }) {
   );
   return (
     <nav {...stylex.props(styles.nav, home ? styles.home : styles.features)}>
-      <Link href="/" {...stylex.props(styles.logo)}>
-        <Image src="/icon.png" alt="" width={32} height={32} {...stylex.props(styles.icon)} />
-        Ody
-      </Link>
+      <LogoLink />
       {home ? (
         <>
           <div {...stylex.props(styles.links)}>{links}</div>

@@ -9,16 +9,6 @@ export const styles = stylex.create({
     padding: "20px clamp(16px, 3.3vw, 40px)",
     font: `560 16px / 1 ${font.sans}`,
   },
-  logo: {
-    font: `400 clamp(26px, 2.6vw, 40px) / 1 ${font.display}`,
-    color: color.navy,
-    letterSpacing: "-0.045em",
-    marginRight: "auto",
-    display: "flex",
-    alignItems: "center",
-    gap: "0.12em",
-  },
-  icon: { width: "1.35em", height: "auto" },
   home: {
     position: "absolute",
     insetInline: { default: "4.9%", [media.portrait]: "6%" },
@@ -36,6 +26,7 @@ export const styles = stylex.create({
     gap: "3.6vw",
   },
   toggle: {
+    marginLeft: "auto",
     display: { default: "none", [media.portrait]: "grid" },
     placeItems: "center",
     color: "inherit",
