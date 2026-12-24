@@ -15,8 +15,8 @@ export function Search({
       <input
         ref={input}
         type="search"
-        aria-label="Search all features"
-        placeholder="Search all features"
+        aria-label="Search features"
+        placeholder="Search features"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />

@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from "react";
+import { INVENTORY } from "@/lib/site";
 import { Icon, Keys } from "../Icon";
-import { TopicLink } from "../Topics";
 import { Demo } from "./Demo";
 
 function Tip({ title, keys, children }: { title: string; keys?: string; children: ReactNode }) {
@@ -26,46 +26,48 @@ function Choices({ labels, value, onChange }: { labels: string[]; value: number;
   );
 }
 
-function Introduction() {
+function Introduction({ searching }: { searching: boolean }) {
   return (
     <div className="intro" id="overview">
-      <div className="tasks">
-        <h1>
-          I want <i>to…</i>
-        </h1>
-        <div className="topics">
-          <a href="#links">
-            <Icon name="link" />
-            <span>Preview or compare a link</span>
-            <Icon name="arrow" />
-          </a>
-          <a href="#lost">
-            <Icon name="tab" />
-            <span>Find a tab I lost</span>
-            <Icon name="arrow" />
-          </a>
-          <a href="#work">
-            <Icon name="folder" />
-            <span>Organize a project</span>
-            <Icon name="arrow" />
-          </a>
-          <a href="#watch">
-            <Icon name="play" />
-            <span>Keep watching while I browse</span>
-            <Icon name="arrow" />
-          </a>
-          <a href="#share">
-            <Icon name="share" />
-            <span>Share what I found</span>
-            <Icon name="arrow" />
-          </a>
-          <a href="#moving">
-            <Icon name="archive" />
-            <span>Bring my bookmarks over</span>
-            <Icon name="arrow" />
-          </a>
+      {!searching && (
+        <div className="tasks">
+          <h1>
+            I want <i>to…</i>
+          </h1>
+          <div className="topics">
+            <a href="#links">
+              <Icon name="link" />
+              <span>Preview or compare a link</span>
+              <Icon name="arrow" />
+            </a>
+            <a href="#lost">
+              <Icon name="tab" />
+              <span>Find a tab I lost</span>
+              <Icon name="arrow" />
+            </a>
+            <a href="#work">
+              <Icon name="folder" />
+              <span>Organize a project</span>
+              <Icon name="arrow" />
+            </a>
+            <a href="#watch">
+              <Icon name="play" />
+              <span>Keep watching while I browse</span>
+              <Icon name="arrow" />
+            </a>
+            <a href="#share">
+              <Icon name="share" />
+              <span>Share what I found</span>
+              <Icon name="arrow" />
+            </a>
+            <a href="#moving">
+              <Icon name="archive" />
+              <span>Bring my bookmarks over</span>
+              <Icon name="arrow" />
+            </a>
+          </div>
         </div>
-      </div>
+      )}
       <section className="bay night" id="links">
         <img className="sky landscape" alt="" src="/hero/milos-night.webp" width="1585" height="992" loading="eager" />
         <h2 className="headline">
@@ -126,10 +128,6 @@ function LinkOptions() {
           </div>
         </article>
       </div>
-      <div className="related">
-        <TopicLink id="links" />
-        <TopicLink id="route" />
-      </div>
     </section>
   );
 }
@@ -184,10 +182,6 @@ function LostTabs() {
             it back.
           </Tip>
         </div>
-      </div>
-      <div className="related">
-        <TopicLink id="lost" />
-        <TopicLink id="searching" />
       </div>
     </section>
   );
@@ -315,11 +309,6 @@ function Organize() {
             <span>[Sarakiniko](https://milos.example/sarakiniko)</span>
           </div>
         </div>
-      </div>
-      <div className="related">
-        <TopicLink id="tabs" />
-        <TopicLink id="spaces" />
-        <TopicLink id="inbox" />
       </div>
     </section>
   );
@@ -465,9 +454,6 @@ function Share() {
           <span>https://milos.example/sail#:~:text=Meet%20at%20the%20harbor</span>
         </div>
       </div>
-      <div className="related">
-        <TopicLink id="share" />
-      </div>
     </section>
   );
 }
@@ -515,9 +501,6 @@ function Present() {
               : "You’re checking the sunset sail. The call still shows Klima."}
           </p>
         </div>
-      </div>
-      <div className="related">
-        <TopicLink id="watch" />
       </div>
     </section>
   );
@@ -581,9 +564,6 @@ function Downloads() {
           </div>
         </div>
       </div>
-      <div className="related">
-        <TopicLink id="files" />
-      </div>
     </section>
   );
 }
@@ -614,7 +594,6 @@ function Customize() {
             Turn on ad and tracker blocking in General. Make exceptions in Site Controls. These choices apply to all
             profiles.
           </p>
-          <TopicLink id="control" />
         </div>
         <div>
           <div className="sample keyboard">
@@ -627,7 +606,6 @@ function Customize() {
             <h3>Search a site directly</h3>
           </div>
           <p>Press ⌘T, type a site keyword and press Tab when prompted. Your next words search that site.</p>
-          <TopicLink id="searching" />
         </div>
         <div>
           <div className="sample adjust">
@@ -648,7 +626,6 @@ function Customize() {
             Hide the sidebar and move to the edge when you need it. Show a top toolbar if you prefer the address above
             the page.
           </p>
-          <TopicLink id="pages" />
         </div>
       </div>
     </section>
@@ -698,9 +675,6 @@ function DeveloperTools() {
           </div>
         </div>
       </div>
-      <div className="related">
-        <TopicLink id="dev" />
-      </div>
     </section>
   );
 }
@@ -740,28 +714,99 @@ function Import() {
         </div>
         <Demo name="import" label="Choosing bookmarks to import into Ody" />
       </div>
-      <div className="related">
-        <TopicLink id="start" />
-      </div>
     </section>
   );
 }
-export function Guide() {
-  return (
-    <>
-      <Introduction />
-      <LinkOptions />
-      <LostTabs />
-      <Compare />
-      <Organize />
-      <Routing />
-      <Watch />
-      <Share />
-      <Present />
-      <Downloads />
-      <Customize />
-      <DeveloperTools />
-      <Import />
-    </>
-  );
+
+const cards = [
+  {
+    Card: Introduction,
+    terms: "take peek preview open link without leaving compare two pages side by side split view option shift click",
+  },
+  {
+    Card: LinkOptions,
+    terms:
+      "more ways open link read later background tab little ody small window go there now current click ⌘Click ⌥⌘Click",
+  },
+  {
+    Card: LostTabs,
+    terms:
+      "find lost missing tab where did go just there recent last previous switch switcher remember title command bar search closed mistake accidentally reopen restore archive history days control tab ⌃Tab ⌘T ⇧⌘T",
+  },
+  {
+    Card: Compare,
+    terms:
+      "make room compare two four pages side by side split view screen pane wider drag divider pin preview link peek shift click ⌘O",
+  },
+  {
+    Card: Organize,
+    terms:
+      "organize project work weekend folder search nested tab space pin color keep logins separate profile account gmail email favorite meeting calendar google notion linear figma file today archive reading list share copy links markdown",
+  },
+  {
+    Card: Routing,
+    terms: "send work links space route routing air traffic control rule settings url default little ody other apps",
+  },
+  {
+    Card: Watch,
+    terms:
+      "switch tabs keep watching video browse floating picture in picture pip automatic split view audio music background play pause resume mini player listen sidebar",
+  },
+  {
+    Card: Share,
+    terms:
+      "share what should found send part page screenshot screen shot capture full region take image save library mark up copy clean link url quote selected text source highlight tracking ⇧⌘2 ⇧⌘C ⌃⇧⌘C",
+  },
+  { Card: Present, terms: "share sharing switch tab screen present call meeting others see yellow ring" },
+  {
+    Card: Downloads,
+    terms: "find downloads library files where did save older preview finder screenshot capture drag ⇧⌘J",
+  },
+  {
+    Card: Customize,
+    terms:
+      "make ody work your way settings customize block ads trackers privacy site controls search site keyword shortcuts keyboard page space show hide sidebar toolbar refresh ⌘T ⌘S ⌘R",
+  },
+  {
+    Card: DeveloperTools,
+    terms:
+      "see how page works inspect element chromium developer mode tools devtools console network localhost json formatter ⌥⌘I ⌃D",
+  },
+  {
+    Card: Import,
+    terms:
+      "bring bookmarks over import migrate browser chrome edge brave dia safari firefox arc passwords history spaces profiles favorites markdown",
+  },
+];
+
+function normalize(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/([⌘⇧⌃⌥])\s+/g, "$1")
+    .replace(/[^\p{L}\p{N}⌘⇧⌃⌥]+/gu, " ")
+    .trim();
+}
+
+const filler = new Set("i a an my the is to and it how do can in for on while from of want".split(" "));
+
+export function Guide({ query }: { query: string }) {
+  const words = normalize(query)
+    .split(" ")
+    .filter((word) => word && !filler.has(word))
+    .map((word) => word.replace(/^(tab|link|page|folder|window|profile|space|screenshot|video|site)s$/, "$1"));
+  const matches = cards.filter(({ terms }) => {
+    const text = normalize(terms);
+    return words.every((word) => text.includes(word));
+  });
+  if (!matches.length)
+    return (
+      <section className="block empty" role="status">
+        <h1>
+          No matching <i>cards.</i>
+        </h1>
+        <p>Try “lost tab”, “preview a link” or “screenshot”.</p>
+        <a href={INVENTORY}>Check the feature inventory ↗</a>
+      </section>
+    );
+  return matches.map(({ Card, terms }) => <Card key={terms} searching={Boolean(query)} />);
 }

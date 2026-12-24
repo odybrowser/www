@@ -15,17 +15,17 @@ pnpm check      # Biome and TypeScript
 ## Pages
 
 - `/` shows the hero, Spaces, three feature previews and the Ody Basics link shortcuts.
-- `/features/` opens with common tasks and inline demos, followed by a searchable feature directory.
+- `/features/` shows visual guides to common tasks. Search filters those same cards.
 
 ## Where the content comes from
 
 - **Homepage films** use the preview list in `lib/features.ts`.
-- **The full list and its counts** are read at build time from
-  [`docs/features/README.md`](https://github.com/odybrowser/ody/blob/main/docs/features/README.md)
-  in the `ody` repository. To build offline, point `ODY_INVENTORY` at a local copy of that file.
+- **Feature cards** are curated in `components/Features/Guide/`. Check copy and limitations against
+  [Ody’s feature inventory](https://github.com/odybrowser/ody/blob/main/docs/features/README.md)
+  when changing a card. Add its search terms alongside the other cards.
 - **The download** is the `.dmg` of the latest release of the `ody` repository, read at build time.
   Before the first release the page links to the releases list.
-- **The site rebuilds** on every push to `main` and once a day, so inventory changes show up without a commit here.
+- **The site rebuilds** on every push to `main` and once a day, so the download link stays current.
 
 ## Components and styles
 
@@ -75,11 +75,6 @@ Reduced motion disables hover playback, enlargement and the pulse.
 The Features guide mixes silent inline demos with stills in `public/features/` and short text examples.
 Hover to play, or use a tap or the keyboard. Reduced motion disables hover playback.
 The import clip is an excerpt from the Milos import recording.
-
-The directory maps actions in `components/Features/catalog.ts` to inventory rows by feature name.
-Several actions can describe different ways to use one feature, so totals count actions and settings.
-A partial row carries the inventory's scope note. Unconfirmed features appear separately in search and
-the Not confirmed filter. New supported rows appear under More in Ody until assigned to a topic.
 
 Recordings must be made in Ody. Arc's own footage is not used here.
 
