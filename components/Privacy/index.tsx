@@ -130,8 +130,8 @@ export function Privacy({ download }: { download: string }) {
           </li>
           <li>
             Choose Off to stop new reports. Email the saved ID to{" "}
-            <a {...link} href="mailto:admin@odybrowser.com">
-              admin@odybrowser.com
+            <a {...link} href="mailto:privacy@odybrowser.com">
+              privacy@odybrowser.com
             </a>{" "}
             and ask us to delete the reports for that installation.
           </li>
