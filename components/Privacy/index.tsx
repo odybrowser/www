@@ -14,99 +14,129 @@ export function Privacy({ download }: { download: string }) {
         <LogoLink />
         <h1 {...stylex.props(styles.title)}>Privacy and usage data</h1>
         <p {...stylex.props(ui.lede)}>
-          Ody 1.2.0 and earlier send no usage reports. This page explains how reporting works in releases that enable
-          it.
-        </p>
-
-        <h2 {...heading}>Your choice</h2>
-        <p>
-          In <strong>Settings → General → Usage Data → Share usage data</strong>, choose <strong>Minimal</strong> or{" "}
-          <strong>Off</strong>. When a release enables reporting, Minimal starts automatically on first launch,
-          including after an update, unless you already chose Off. Reports can leave your Mac before you open Settings.
+          Starting with Ody 1.3.0, Minimal usage reporting is on by default. Reports never include the sites you visit,
+          what you search for or what you type.
         </p>
         <p>
-          Off stops reporting immediately and removes the random installation ID and queued reports from your Mac. A
-          report already in transit may still arrive. If Ody shows a save error, use <strong>Try Again</strong> before
-          quitting. A saved Off choice survives updates. Turning Minimal back on creates a new ID.
-        </p>
-        <p>
-          To request deletion of earlier reports,{" "}
+          You can{" "}
+          <a {...link} href="#choices">
+            turn reporting off
+          </a>{" "}
+          at any time. To{" "}
           <a {...link} href="#deletion">
-            copy your ID first
-          </a>
-          . You can also disable reporting for a launch by setting <code>DO_NOT_TRACK=1</code> in Ody’s environment.
-          This clears the ID and queue without changing the saved setting.
+            request deletion
+          </a>{" "}
+          of earlier reports, save your installation ID first.
         </p>
 
-        <h2 {...heading}>What Minimal sends</h2>
-        <p>
-          We use these reports to estimate how many installations stay active, which features people use and how quickly
-          updates reach them. An installation can represent one of several copies used by the same person.
-        </p>
+        <h2 {...heading}>What we collect</h2>
         <ul {...stylex.props(styles.list)}>
           <li>
-            The app version and build, updates, and whether the installation appears new, existing or unknown. Ody can
-            include the previous build. It does not reconstruct past activity.
+            <strong>Installation and updates.</strong> Ody reports its version and build, the previous build when known,
+            and whether the installation appears new, existing or unknown. It never reconstructs past activity.
           </li>
           <li>
-            Days with activity in a regular window, the approximate number of Spaces at the first activity of the day,
-            how a Space was created and whether you used two different Spaces in a week.
+            <strong>Active days and features.</strong> Ody reports the days you use a regular window and which features
+            you use on those days. Using Peek ten times in a day counts once.
           </li>
           <li>
-            Which features you used that day, such as Peek or Split View. Each report includes a UTC date, a random
-            event ID to avoid counting retries twice and the installation ID.
+            <strong>Spaces.</strong> Ody reports roughly how many Spaces you have when you first use the browser each
+            day, how you create a Space and whether you use at least two Spaces in a week.
           </li>
         </ul>
         <p>
           Reports exclude web addresses, page titles and content, searches, typed text, and Space and profile names.
-          Activity in Incognito, Little Ody and standalone windows is excluded. See the{" "}
-          <a {...link} href={`${DOCS}features/usage-data/`}>
-            complete list of events and fields
+          Activity inside Incognito, Little Ody and standalone windows is excluded. See the{" "}
+          <a {...link} href={`${DOCS}features/usage-data/#what-is-sent`}>
+            full list of events and fields
           </a>
           .
         </p>
-
-        <h2 {...heading}>Where reports go</h2>
         <p>
-          Ody queues up to 100 events on this Mac. Before sending reports to metrics.odybrowser.com, Ody drops events
-          older than seven days. Cloudflare receives your IP address and uses it to limit requests. Cloudflare’s{" "}
-          <a {...link} href="https://developers.cloudflare.com/waf/analytics/security-analytics/">
-            security analytics
-          </a>{" "}
-          can include IP addresses in sampled requests and show up to 31 days of history on our plan. This is separate
-          from our{" "}
-          <a {...link} href="https://github.com/odybrowser/metrics">
-            Worker
-          </a>
-          , which has request logging disabled in its configuration.
+          Our service sees your IP address to limit abuse. We don’t store your IP address or location with usage
+          reports.
+        </p>
+
+        <h2 {...heading}>How we use the data</h2>
+        <p>
+          We use reports to estimate how many installations stay active, which features people use and how quickly
+          updates reach them. If you use Ody on two Macs, we count two installations.
         </p>
         <p>
-          The Worker replaces the installation ID with a keyed hash before sending events to PostHog in the US. It
-          leaves out your IP address and request headers. The hash lets us link reports from the same installation, so
-          the data is pseudonymous. Our PostHog project uses a 12-month event retention period. Cleanup runs separately
-          and can take longer.
+          Ody creates a random ID for each installation. Each event includes the date in UTC and a unique event ID so we
+          can avoid counting the same event twice if Ody sends it again.
+        </p>
+
+        <h2 {...heading}>Service providers</h2>
+        <p>
+          <strong>Cloudflare</strong> receives reports at metrics.odybrowser.com. Our{" "}
+          <a {...link} href="https://github.com/odybrowser/metrics">
+            service
+          </a>{" "}
+          replaces the installation ID with a code that lets us recognize reports from the same installation.
+          Cloudflare’s separate{" "}
+          <a {...link} href={`${DOCS}features/usage-data/#privacy`}>
+            security logs
+          </a>{" "}
+          may include IP addresses.
+        </p>
+        <p>
+          <strong>PostHog</strong> processes usage reports in the US. We send the code and events to PostHog without
+          your IP address or request headers.
+        </p>
+
+        <h2 id="choices" {...heading}>
+          Your choices
+        </h2>
+        <p>
+          Open <strong>Settings → General → Usage Data → Share usage data</strong>.
+        </p>
+        <ul {...stylex.props(styles.list)}>
+          <li>
+            <strong>Minimal (default)</strong> starts on first launch, including after an update, unless you already
+            chose Off. Ody can send a report before you open Settings.
+          </li>
+          <li>
+            <strong>Off</strong> stops reporting and deletes the installation ID and unsent reports from your Mac. A
+            report already on its way may still arrive. Your choice carries over to future updates. If Ody shows a save
+            error, choose <strong>Try Again</strong> before quitting. Turning Minimal back on creates a new ID.
+          </li>
+        </ul>
+        <p>
+          You can also launch Ody with <code>DO_NOT_TRACK=1</code>. This stops reporting for that launch and clears the
+          ID and unsent reports without changing your saved choice.
         </p>
 
         <h2 id="deletion" {...heading}>
-          Request deletion
+          Retention and deletion
         </h2>
         <p>
-          Off does not erase reports already received. Before choosing Off, open Finder, press <strong>⇧⌘G</strong> and
-          enter <code>~/Library/Application Support/Ody/Analytics/</code>. If Ody uses the older Oa folder or a custom
-          data folder, look in its Analytics folder instead.
+          Ody keeps up to 100 unsent events on your Mac and drops events older than seven days before sending. PostHog
+          keeps events for 12 months. Cleanup can take longer.
         </p>
         <p>
-          Open <code>state.json</code> in a text editor and copy only the <code>installation</code> value. Choose Off to
-          stop new reports. Email that ID to{" "}
-          <a {...link} href="mailto:admin@odybrowser.com">
-            admin@odybrowser.com
-          </a>{" "}
-          and ask us to delete the reports. Never send the whole file or post the ID publicly. We’ll respond within 30
-          days. Deletion can take longer.
+          Turning reporting off leaves earlier reports in PostHog. To request deletion,{" "}
+          <strong>save your installation ID before turning reporting off</strong>. We use it to find your reports. Your
+          email address alone can’t identify them.
         </p>
-        <p>
-          We use the ID to find the matching hash. Without it, we can’t identify your reports from your email address.
-        </p>
+        <ol {...stylex.props(styles.list)}>
+          <li>
+            In Finder, press <strong>⇧⌘G</strong> and enter <code>~/Library/Application Support/Ody/Analytics/</code>.
+            If Ody uses the older Oa folder or a custom data folder, open its Analytics folder instead.
+          </li>
+          <li>
+            Open <code>state.json</code> in a text editor and copy only the <code>installation</code> value. Never send
+            the whole file or post the ID publicly.
+          </li>
+          <li>
+            Choose Off to stop new reports. Email the saved ID to{" "}
+            <a {...link} href="mailto:admin@odybrowser.com">
+              admin@odybrowser.com
+            </a>{" "}
+            and ask us to delete the reports for that installation.
+          </li>
+        </ol>
+        <p>We’ll respond within 30 days. Deletion can take longer.</p>
       </main>
       <Footer download={download} />
     </div>
