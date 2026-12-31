@@ -41,6 +41,9 @@ export function Footer({ download, style }: { download: string; style?: stylex.S
       </div>
       <div>
         <b {...heading}>Help</b>
+        <Link href="/privacy/" {...link}>
+          Privacy
+        </Link>
         <a href={`${REPO}/issues`} {...link}>
           Issues
         </a>

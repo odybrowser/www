@@ -16,6 +16,7 @@ pnpm check      # Biome and TypeScript
 
 - `/` shows the hero, Spaces, three feature previews and the Ody Basics link shortcuts.
 - `/features/` shows visual guides to common tasks. Search filters those same cards.
+- `/privacy/` explains browser usage reports, the Off setting and deletion requests.
 
 ## Where the content comes from
 
